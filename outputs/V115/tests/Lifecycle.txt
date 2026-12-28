@@ -1,0 +1,51 @@
+using System;
+using System.Reflection;
+class Tag {}
+class DecorProvider {}
+class SpaceArtifact {
+ public bool isSpawned;
+ public bool loadCharmed=true;
+ public object tier;
+ public int removed;
+ public object GetArtifactTier(){return tier;}
+ public void SetArtifactTier(object t){tier=t;}
+ public void RemoveCharm(){
+  if(!isSpawned||tier==null)throw new NullReferenceException("early decor");
+  loadCharmed=false;removed++;
+ }
+}
+class GameObject {
+ public SpaceArtifact artifact;
+ public DecorProvider decor=new DecorProvider();
+ public T GetComponent<T>() where T:class {return artifact as T??decor as T;}
+}
+class Assets {
+ public static GameObject prefab=new GameObject{artifact=new SpaceArtifact{tier=new object()}};
+ public static GameObject TryGetPrefab(Tag id){return prefab;}
+}
+class Debug {
+ public static int warnings;
+ public static void LogWarning(string s){warnings++;}
+}
+class AccessTools {
+ public static FieldInfo Field(Type t,string name){return t.GetField(name);}
+}
+class Lifecycle {
+ // SOURCE
+ static void Main(){
+  var id=new Tag();
+  var early=new GameObject{artifact=new SpaceArtifact()};
+  FinishArtifact(early,id);
+  if(early.artifact.loadCharmed||early.artifact.removed!=0||early.artifact.tier!=Assets.prefab.artifact.tier)throw new Exception("early");
+  var alive=new GameObject{artifact=new SpaceArtifact{isSpawned=true}};
+  FinishArtifact(alive,id);
+  if(alive.artifact.removed!=1||alive.artifact.loadCharmed)throw new Exception("late");
+  FinishArtifact(new GameObject(),id);
+  if(Debug.warnings!=0)throw new Exception("keepsake");
+  FinishArtifact(new GameObject{artifact=new SpaceArtifact(),decor=null},id);
+  Assets.prefab=null;
+  FinishArtifact(new GameObject{artifact=new SpaceArtifact()},id);
+  if(Debug.warnings!=2)throw new Exception("missing data");
+  Console.WriteLine("Product lifecycle checks OK");
+ }
+}

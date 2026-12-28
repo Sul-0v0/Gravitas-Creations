@@ -1,0 +1,76 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+namespace HarmonyLib {
+ public class HarmonyPatch:Attribute{public HarmonyPatch(Type t,string name){}}
+}
+namespace UnityEngine{
+ public class GameObject{
+  public bool activeSelf=true;
+  public Transform transform;
+  public LocText label;
+  public void SetActive(bool active){activeSelf=active;}
+  public GameObject(){transform=new Transform(this);}
+  public T GetComponentInChildren<T>(bool inactive)where T:class{return label as T;}
+ }
+ public class Component{
+  public GameObject gameObject;
+  public Transform transform{get{return gameObject.transform;}}
+  public Component(GameObject go=null){gameObject=go??new GameObject();}
+ }
+ public class Transform:Component{
+  public Transform(GameObject obj):base(obj){}
+  public bool IsChildOf(Transform t){return this==t;}
+ }
+ public class LocText{
+  public string text="原生文本";
+  public void SetText(string message){text=message;}
+ }
+}
+class SelectedRecipeQueueScreen{
+ public GameObject UndiscoveredMaterialsContainer=new GameObject{activeSelf=false,label=new LocText()};
+ public GameObject InfiniteIcon=new GameObject{activeSelf=false};
+ public Component QueueCount=new Component(),IncrementButton=new Component(),DecrementButton=new Component(),InfiniteButton=new Component();
+}
+class ComplexRecipe{
+ public string recipeCategoryID,output;
+ public ComplexRecipe(string category,string id){recipeCategoryID=category;output=id;}
+}
+class ComplexFabricator{
+ public ComplexRecipe[] recipes=new ComplexRecipe[0];
+ public ComplexRecipe[] GetRecipes(){return recipes;}
+}
+class PrintQueue:ComplexFabricator{}
+static class Recipes{
+ public static bool Allowed(ComplexRecipe r){return r.output=="open";}
+ public static string Output(ComplexRecipe r){return r.output;}
+ // LABEL
+}
+namespace Solemn{
+ class TestPanel{
+  static void Main(){
+   var p=new SelectedRecipeQueueScreen();var q=new PrintQueue();
+   var msg=p.UndiscoveredMaterialsContainer;
+   q.recipes=new[]{
+    new ComplexRecipe("open","open"),new ComplexRecipe("artifact_x","artifact_x"),
+    new ComplexRecipe("keepsake_x","keepsake_x"),new ComplexRecipe("open","artifact_y"),
+    new ComplexRecipe("artifact_x","open"),new ComplexRecipe("keepsake_x","artifact_z")
+   };
+   foreach(string id in new[]{"artifact_x","keepsake_x","open","artifact_x","ARTIFACT_X","missing","artifact_x"}){
+    DiscoveryNotice.Prefix(p);DiscoveryNotice.Postfix(p,q,id);
+    bool open=id=="open"||id=="missing"||id=="ARTIFACT_X";
+    foreach(var c in new[]{p.QueueCount,p.DecrementButton,p.IncrementButton,p.InfiniteButton})
+     if(c.gameObject.activeSelf!=open)throw new Exception("button leak");
+    if(msg.activeSelf==open||(!open&&msg.label.text!=(id=="artifact_x"?"工艺品未发现":"纪念品未发现")))throw new Exception("label");
+   }
+   var other=new ComplexFabricator{recipes=q.recipes};
+   DiscoveryNotice.Prefix(p);DiscoveryNotice.Postfix(p,other,"artifact_x");
+   if(msg.activeSelf||msg.label.text!="原生文本"||!p.DecrementButton.gameObject.activeSelf||p.InfiniteIcon.activeSelf)throw new Exception("pool");
+   DiscoveryNotice.Prefix(p);DiscoveryNotice.Postfix(p,q,"keepsake_x");
+   q.recipes=new[]{new ComplexRecipe("keepsake_x","open")};
+   DiscoveryNotice.Prefix(p);DiscoveryNotice.Postfix(p,q,"keepsake_x");
+   if(msg.activeSelf||!p.IncrementButton.gameObject.activeSelf)throw new Exception("stale selection");
+   Console.WriteLine("First category match, missing category, lock notice, arrows and panel reuse OK");
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+  "version": "V113",
+  "test": "Unity sandbox copy. Real product handler and gravity, one item per speed. Time origin is the item launch. Paused frame-accurate footage is checked separately.",
+  "prefab": "artifact_teapot",
+  "animation": "idle_teapot",
+  "speeds": {
+    "1": {
+      "frames": 105,
+      "pop_calls": 1,
+      "peak_s": 0.405366,
+      "contact_s": 0.969182,
+      "descent_s": 0.56382,
+      "realtime_descent_s": 0.56513,
+      "rebound_trigger_threshold_s": 1.05912,
+      "peak_cells": 1.541061,
+      "contact_cells": 0.3263245,
+      "settled_scale": 1,
+      "airborne_scale": 0.2291243,
+      "reference_60fps": {
+        "launch": 2130,
+        "peak": 2154,
+        "land": 2188,
+        "down_seconds": 0.56667,
+        "pop_seconds": 36.5667
+      }
+    },
+    "2": {
+      "frames": 68,
+      "pop_calls": 1,
+      "peak_s": 0.3861449,
+      "contact_s": 0.9594527,
+      "descent_s": 0.57331,
+      "realtime_descent_s": 0.57461,
+      "rebound_trigger_threshold_s": 1.00433,
+      "peak_cells": 1.540649,
+      "contact_cells": 0.3263245,
+      "settled_scale": 1,
+      "airborne_scale": 0.2291243,
+      "reference_60fps": {
+        "launch": 1068,
+        "peak": 1092,
+        "land": 1125,
+        "down_seconds": 0.55,
+        "pop_seconds": 18.8
+      }
+    },
+    "3": {
+      "frames": 43,
+      "pop_calls": 1,
+      "peak_s": 0.3702259,
+      "contact_s": 0.9653811,
+      "descent_s": 0.59516,
+      "realtime_descent_s": 0.59534,
+      "rebound_trigger_threshold_s": 0.9977449,
+      "peak_cells": 1.540131,
+      "contact_cells": 0.3263245,
+      "settled_scale": 1,
+      "airborne_scale": 0.2291243,
+      "reference_60fps": {
+        "launch": 714,
+        "peak": 738,
+        "land": 772,
+        "down_seconds": 0.56667,
+        "pop_seconds": 12.9
+      }
+    }
+  },
+  "change_of_speed": {
+    "csv_mode": 4,
+    "sequence": [
+      3,
+      1,
+      2
+    ],
+    "pause": "After 2 settling frames, height and sound count held for 9 paused frames",
+    "peak_s": 0.3960248,
+    "contact_s": 0.9696328,
+    "descent_without_pause_s": 0.57361,
+    "pop_s": 1.026684,
+    "pop_calls": 1
+  }
+}

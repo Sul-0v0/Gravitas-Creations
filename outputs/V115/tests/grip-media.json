@@ -1,0 +1,883 @@
+{
+ "build": "0.114.0",
+ "sourcePoseSha256": "1c4eadb723bfceba5edbf37dbc11270ef9d2a2d635124f70c6333ed3088f9066",
+ "inGame": {
+  "clips": [
+   "keepsake_v85",
+   "workshop_cam"
+  ],
+  "observedHandEntries": 290,
+  "closed": [
+   251,
+   360
+  ],
+  "tested": [
+   230,
+   374
+  ],
+  "recordedPairs": 33,
+  "usedPairs": 14,
+  "comparedImages": 28,
+  "unchangedAdjacentFrames": true
+ },
+ "videoCount": 15,
+ "framesVerified": 73,
+ "frameBase": 0,
+ "metric": "Mean absolute RGB error at pixels with max RGB difference of at least 45. Staged and published footage must match the back-facing hand more closely than the palm.",
+ "records": [
+  {
+   "video": "工坊_先分轨后合奏.mp4",
+   "frames": 2160,
+   "fps": 60,
+   "sourceFrames": [
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218
+   ],
+   "closedGop": [
+    204,
+    263
+   ],
+   "identicalVideoPacketsOutside": 2100,
+   "identicalAudioPackets": 1689,
+   "previousSHA256": "3ba202d92e32b3154ab4ac018e84b06b225fe26ff435c98ce6f9870bf383cd12",
+   "currentSHA256": "d3a9ce74a4c5359d23674b72497eb10d47138756258d91573650075637aef304",
+   "relative": "01_样片/工坊_先分轨后合奏.mp4",
+   "verifiedHand": [
+    {
+     "frame": 212,
+     "operatorPose": 251,
+     "distinctPixels": 6419,
+     "errorToFixed": 2.649,
+     "errorToOld": 90.453
+    },
+    {
+     "frame": 213,
+     "operatorPose": 252,
+     "distinctPixels": 6524,
+     "errorToFixed": 2.572,
+     "errorToOld": 89.828
+    },
+    {
+     "frame": 214,
+     "operatorPose": 253,
+     "distinctPixels": 6580,
+     "errorToFixed": 2.56,
+     "errorToOld": 89.495
+    },
+    {
+     "frame": 215,
+     "operatorPose": 255,
+     "distinctPixels": 6640,
+     "errorToFixed": 2.559,
+     "errorToOld": 89.134
+    },
+    {
+     "frame": 216,
+     "operatorPose": 256,
+     "distinctPixels": 6644,
+     "errorToFixed": 2.538,
+     "errorToOld": 89.212
+    },
+    {
+     "frame": 217,
+     "operatorPose": 257,
+     "distinctPixels": 6682,
+     "errorToFixed": 2.598,
+     "errorToOld": 88.924
+    },
+    {
+     "frame": 218,
+     "operatorPose": 259,
+     "distinctPixels": 6719,
+     "errorToFixed": 2.542,
+     "errorToOld": 88.707
+    }
+   ]
+  },
+  {
+   "video": "03_拉杆.mp4",
+   "frames": 84,
+   "fps": 60,
+   "sourceFrames": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "closedGop": [
+    0,
+    59
+   ],
+   "identicalVideoPacketsOutside": 24,
+   "identicalAudioPackets": 0,
+   "previousSHA256": "eb7e06b25c3ea0ef5774202efaa6a6bd5dc2c670c4906baf4dad5b4eb1e2db1f",
+   "currentSHA256": "cadf5cf0a810a3bda862aaf9f82ae4c2c0f3bc2a5030efdfa7ff335750268166",
+   "relative": "02_动画/分镜无声_60fps/03_拉杆.mp4",
+   "verifiedHand": [
+    {
+     "frame": 8,
+     "operatorPose": 251,
+     "distinctPixels": 6419,
+     "errorToFixed": 2.649,
+     "errorToOld": 90.453
+    },
+    {
+     "frame": 9,
+     "operatorPose": 252,
+     "distinctPixels": 6524,
+     "errorToFixed": 2.572,
+     "errorToOld": 89.828
+    },
+    {
+     "frame": 10,
+     "operatorPose": 253,
+     "distinctPixels": 6580,
+     "errorToFixed": 2.56,
+     "errorToOld": 89.495
+    },
+    {
+     "frame": 11,
+     "operatorPose": 255,
+     "distinctPixels": 6640,
+     "errorToFixed": 2.559,
+     "errorToOld": 89.134
+    },
+    {
+     "frame": 12,
+     "operatorPose": 256,
+     "distinctPixels": 6644,
+     "errorToFixed": 2.538,
+     "errorToOld": 89.212
+    },
+    {
+     "frame": 13,
+     "operatorPose": 257,
+     "distinctPixels": 6682,
+     "errorToFixed": 2.598,
+     "errorToOld": 88.924
+    },
+    {
+     "frame": 14,
+     "operatorPose": 259,
+     "distinctPixels": 6719,
+     "errorToFixed": 2.542,
+     "errorToOld": 88.707
+    }
+   ]
+  },
+  {
+   "video": "米白_先分轨后合奏.mp4",
+   "frames": 2160,
+   "fps": 60,
+   "sourceFrames": [
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218
+   ],
+   "closedGop": [
+    204,
+    263
+   ],
+   "identicalVideoPacketsOutside": 2100,
+   "identicalAudioPackets": 1689,
+   "previousSHA256": "fed359c91091feb626cdab3890b658d0bee2f084f4cd9033c7c75dce39120f14",
+   "currentSHA256": "5b9d757ed82392df33493eaa962f93b44d5fb4a747cdca475082a0936af0e0d1",
+   "relative": "01_样片/米白_先分轨后合奏.mp4",
+   "verifiedHand": [
+    {
+     "frame": 212,
+     "operatorPose": 251,
+     "distinctPixels": 6274,
+     "errorToFixed": 2.758,
+     "errorToOld": 74.288
+    },
+    {
+     "frame": 213,
+     "operatorPose": 252,
+     "distinctPixels": 6311,
+     "errorToFixed": 2.629,
+     "errorToOld": 74.234
+    },
+    {
+     "frame": 214,
+     "operatorPose": 253,
+     "distinctPixels": 6328,
+     "errorToFixed": 2.627,
+     "errorToOld": 74.248
+    },
+    {
+     "frame": 215,
+     "operatorPose": 255,
+     "distinctPixels": 6386,
+     "errorToFixed": 2.635,
+     "errorToOld": 73.859
+    },
+    {
+     "frame": 216,
+     "operatorPose": 256,
+     "distinctPixels": 6396,
+     "errorToFixed": 2.524,
+     "errorToOld": 73.949
+    },
+    {
+     "frame": 217,
+     "operatorPose": 257,
+     "distinctPixels": 6406,
+     "errorToFixed": 2.571,
+     "errorToOld": 73.871
+    },
+    {
+     "frame": 218,
+     "operatorPose": 259,
+     "distinctPixels": 6421,
+     "errorToFixed": 2.554,
+     "errorToOld": 73.82
+    }
+   ]
+  },
+  {
+   "video": "3x_游戏实景.mp4",
+   "frames": 829,
+   "fps": 60,
+   "sourceFrames": [
+    189,
+    190
+   ],
+   "closedGop": [
+    180,
+    239
+   ],
+   "identicalVideoPacketsOutside": 769,
+   "identicalAudioPackets": 648,
+   "previousSHA256": "10f31634b288d11a59c840614c353105d1fc268b358cc1a507fb78498c53248e",
+   "currentSHA256": "dfd034cc5f732a2cd531e76112ef2a9f62690eb0354781b7abd78e6eafbfabe4",
+   "relative": "01_样片/3x_游戏实景.mp4",
+   "verifiedHand": [
+    {
+     "frame": 189,
+     "operatorPose": 252,
+     "distinctPixels": 393,
+     "errorToFixed": 5.288,
+     "errorToOld": 77.602
+    },
+    {
+     "frame": 190,
+     "operatorPose": 256,
+     "distinctPixels": 455,
+     "errorToFixed": 5.063,
+     "errorToOld": 75.344
+    }
+   ]
+  },
+  {
+   "video": "3x_工坊演示.mp4",
+   "frames": 829,
+   "fps": 60,
+   "sourceFrames": [
+    189,
+    190
+   ],
+   "closedGop": [
+    180,
+    239
+   ],
+   "identicalVideoPacketsOutside": 769,
+   "identicalAudioPackets": 648,
+   "previousSHA256": "6bd78e19e6e8f19d08674834b68d30e7e6ba110f75e0cee1e2d1bd6fa5aaf106",
+   "currentSHA256": "46929a2dc2f139e68b0ae0ce54957acdc7c3b9c25dc3aa379210869fd06607b7",
+   "relative": "01_样片/3x_工坊演示.mp4",
+   "verifiedHand": [
+    {
+     "frame": 189,
+     "operatorPose": 252,
+     "distinctPixels": 215,
+     "errorToFixed": 6.752,
+     "errorToOld": 78.34
+    },
+    {
+     "frame": 190,
+     "operatorPose": 256,
+     "distinctPixels": 254,
+     "errorToFixed": 6.504,
+     "errorToOld": 75.777
+    }
+   ]
+  },
+  {
+   "video": "3x_米白演示.mp4",
+   "frames": 829,
+   "fps": 60,
+   "sourceFrames": [
+    189,
+    190
+   ],
+   "closedGop": [
+    180,
+    239
+   ],
+   "identicalVideoPacketsOutside": 769,
+   "identicalAudioPackets": 648,
+   "previousSHA256": "af4f98ec8744d95f14907179bfdfe480badb32bc6866a45a1b62500883d02006",
+   "currentSHA256": "1042bcd52c759b4c31ea21db7ca6c28fadf3f2dfb38decfb86ca070f6fdf592a",
+   "relative": "01_样片/3x_米白演示.mp4",
+   "verifiedHand": [
+    {
+     "frame": 189,
+     "operatorPose": 252,
+     "distinctPixels": 359,
+     "errorToFixed": 5.319,
+     "errorToOld": 66.246
+    },
+    {
+     "frame": 190,
+     "operatorPose": 256,
+     "distinctPixels": 402,
+     "errorToFixed": 4.53,
+     "errorToOld": 65.428
+    }
+   ]
+  },
+  {
+   "video": "3x_02_工坊全景_游戏合成.mp4",
+   "frames": 829,
+   "fps": 60,
+   "sourceFrames": [
+    189,
+    190
+   ],
+   "closedGop": [
+    180,
+    239
+   ],
+   "identicalVideoPacketsOutside": 769,
+   "identicalAudioPackets": 0,
+   "previousSHA256": "5c19951ff9978d71fbb4bc6927212b7193ba1d3916da4a7f913c5ec7cafc721c",
+   "currentSHA256": "1a3ce22bd87059dc70fc51389e4a1c401f5878af2d430016bc75d9f725818885",
+   "relative": "02_动画/全程对轨_60fps/3x_02_工坊全景_游戏合成.mp4",
+   "verifiedHand": [
+    {
+     "frame": 189,
+     "operatorPose": 252,
+     "distinctPixels": 393,
+     "errorToFixed": 5.288,
+     "errorToOld": 77.602
+    },
+    {
+     "frame": 190,
+     "operatorPose": 256,
+     "distinctPixels": 455,
+     "errorToFixed": 5.063,
+     "errorToOld": 75.344
+    }
+   ]
+  },
+  {
+   "video": "2x_游戏实景.mp4",
+   "frames": 1232,
+   "fps": 60,
+   "sourceFrames": [
+    280,
+    281,
+    282,
+    283
+   ],
+   "closedGop": [
+    240,
+    299
+   ],
+   "identicalVideoPacketsOutside": 1172,
+   "identicalAudioPackets": 963,
+   "previousSHA256": "6b80fa42d401f052d6a47a487cdc50786a2f23fd345e1c712b1203be888a06a5",
+   "currentSHA256": "db14e3e1440e9334430d7ecf08a7be0875cf206a20c7c13364d694a7bd831c47",
+   "relative": "01_样片/2x_游戏实景.mp4",
+   "verifiedHand": [
+    {
+     "frame": 280,
+     "operatorPose": 251,
+     "distinctPixels": 368,
+     "errorToFixed": 4.803,
+     "errorToOld": 79.389
+    },
+    {
+     "frame": 281,
+     "operatorPose": 253,
+     "distinctPixels": 394,
+     "errorToFixed": 4.933,
+     "errorToOld": 78.916
+    },
+    {
+     "frame": 282,
+     "operatorPose": 256,
+     "distinctPixels": 455,
+     "errorToFixed": 4.832,
+     "errorToOld": 75.575
+    },
+    {
+     "frame": 283,
+     "operatorPose": 259,
+     "distinctPixels": 474,
+     "errorToFixed": 4.406,
+     "errorToOld": 75.431
+    }
+   ]
+  },
+  {
+   "video": "2x_工坊演示.mp4",
+   "frames": 1232,
+   "fps": 60,
+   "sourceFrames": [
+    280,
+    281,
+    282,
+    283
+   ],
+   "closedGop": [
+    240,
+    299
+   ],
+   "identicalVideoPacketsOutside": 1172,
+   "identicalAudioPackets": 963,
+   "previousSHA256": "f3a7ccbc1895e2b510975ee61a174956f9b08633f04140d168d65b889697d9e3",
+   "currentSHA256": "f33c0667db3c3057a23b6c813630ab8fbb1ce7fb5211a662d8a1264b1094708d",
+   "relative": "01_样片/2x_工坊演示.mp4",
+   "verifiedHand": [
+    {
+     "frame": 280,
+     "operatorPose": 251,
+     "distinctPixels": 209,
+     "errorToFixed": 5.941,
+     "errorToOld": 79.498
+    },
+    {
+     "frame": 281,
+     "operatorPose": 253,
+     "distinctPixels": 226,
+     "errorToFixed": 5.36,
+     "errorToOld": 78.186
+    },
+    {
+     "frame": 282,
+     "operatorPose": 256,
+     "distinctPixels": 254,
+     "errorToFixed": 5.824,
+     "errorToOld": 76.333
+    },
+    {
+     "frame": 283,
+     "operatorPose": 259,
+     "distinctPixels": 265,
+     "errorToFixed": 5.821,
+     "errorToOld": 76.189
+    }
+   ]
+  },
+  {
+   "video": "2x_米白演示.mp4",
+   "frames": 1232,
+   "fps": 60,
+   "sourceFrames": [
+    280,
+    281,
+    282,
+    283
+   ],
+   "closedGop": [
+    240,
+    299
+   ],
+   "identicalVideoPacketsOutside": 1172,
+   "identicalAudioPackets": 963,
+   "previousSHA256": "519352dba2ff05e8cd3c12272e0e87e3fc2b2f0d33d1e52150d5cbbe54a43eba",
+   "currentSHA256": "2a39ab74eccb15b97e8031cf17307fddcaa1dcac7122c22623c4c8c759fdfa25",
+   "relative": "01_样片/2x_米白演示.mp4",
+   "verifiedHand": [
+    {
+     "frame": 280,
+     "operatorPose": 251,
+     "distinctPixels": 348,
+     "errorToFixed": 4.655,
+     "errorToOld": 65.929
+    },
+    {
+     "frame": 281,
+     "operatorPose": 253,
+     "distinctPixels": 369,
+     "errorToFixed": 4.818,
+     "errorToOld": 66.742
+    },
+    {
+     "frame": 282,
+     "operatorPose": 256,
+     "distinctPixels": 402,
+     "errorToFixed": 4.885,
+     "errorToOld": 65.779
+    },
+    {
+     "frame": 283,
+     "operatorPose": 259,
+     "distinctPixels": 429,
+     "errorToFixed": 4.621,
+     "errorToOld": 64.806
+    }
+   ]
+  },
+  {
+   "video": "2x_02_工坊全景_游戏合成.mp4",
+   "frames": 1232,
+   "fps": 60,
+   "sourceFrames": [
+    280,
+    281,
+    282,
+    283
+   ],
+   "closedGop": [
+    240,
+    299
+   ],
+   "identicalVideoPacketsOutside": 1172,
+   "identicalAudioPackets": 0,
+   "previousSHA256": "b658ce4e032230ba1c73ceb6f0eb02a200a69d63e82f8fbeff04b90a7fdd9dd8",
+   "currentSHA256": "bf2a7490ed47db0625bd1f9efff83b4bc0efac51126e92c21a09c4546d9d2294",
+   "relative": "02_动画/全程对轨_60fps/2x_02_工坊全景_游戏合成.mp4",
+   "verifiedHand": [
+    {
+     "frame": 280,
+     "operatorPose": 251,
+     "distinctPixels": 368,
+     "errorToFixed": 4.803,
+     "errorToOld": 79.389
+    },
+    {
+     "frame": 281,
+     "operatorPose": 253,
+     "distinctPixels": 394,
+     "errorToFixed": 4.933,
+     "errorToOld": 78.916
+    },
+    {
+     "frame": 282,
+     "operatorPose": 256,
+     "distinctPixels": 455,
+     "errorToFixed": 4.832,
+     "errorToOld": 75.575
+    },
+    {
+     "frame": 283,
+     "operatorPose": 259,
+     "distinctPixels": 474,
+     "errorToFixed": 4.406,
+     "errorToOld": 75.431
+    }
+   ]
+  },
+  {
+   "video": "1x_游戏实景.mp4",
+   "frames": 2442,
+   "fps": 60,
+   "sourceFrames": [
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560
+   ],
+   "closedGop": [
+    540,
+    599
+   ],
+   "identicalVideoPacketsOutside": 2382,
+   "identicalAudioPackets": 1909,
+   "previousSHA256": "da2a6c326d8db864278480afb9931c848612d0caf11a4220f35e062ca7230d45",
+   "currentSHA256": "f0d1204ce51b03f06b1a6cf4e3a3bad1bb9caff1ca39094eaff048c27e801549",
+   "relative": "01_样片/1x_游戏实景.mp4",
+   "verifiedHand": [
+    {
+     "frame": 554,
+     "operatorPose": 251,
+     "distinctPixels": 368,
+     "errorToFixed": 4.721,
+     "errorToOld": 79.242
+    },
+    {
+     "frame": 555,
+     "operatorPose": 252,
+     "distinctPixels": 393,
+     "errorToFixed": 4.687,
+     "errorToOld": 77.573
+    },
+    {
+     "frame": 556,
+     "operatorPose": 253,
+     "distinctPixels": 394,
+     "errorToFixed": 4.56,
+     "errorToOld": 78.506
+    },
+    {
+     "frame": 557,
+     "operatorPose": 255,
+     "distinctPixels": 439,
+     "errorToFixed": 4.689,
+     "errorToOld": 76.303
+    },
+    {
+     "frame": 558,
+     "operatorPose": 256,
+     "distinctPixels": 455,
+     "errorToFixed": 4.499,
+     "errorToOld": 75.248
+    },
+    {
+     "frame": 559,
+     "operatorPose": 257,
+     "distinctPixels": 464,
+     "errorToFixed": 4.742,
+     "errorToOld": 75.206
+    },
+    {
+     "frame": 560,
+     "operatorPose": 259,
+     "distinctPixels": 474,
+     "errorToFixed": 4.314,
+     "errorToOld": 75.403
+    }
+   ]
+  },
+  {
+   "video": "1x_工坊演示.mp4",
+   "frames": 2442,
+   "fps": 60,
+   "sourceFrames": [
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560
+   ],
+   "closedGop": [
+    540,
+    599
+   ],
+   "identicalVideoPacketsOutside": 2382,
+   "identicalAudioPackets": 1909,
+   "previousSHA256": "12eaf43a0f350bc4c6067032a0d8509a8d368b827a34377c571cb9bf50e6bbc9",
+   "currentSHA256": "3057361c36fa8c335ec024a0535d26dbc1736728ae52c3448f0a457bf86cdafe",
+   "relative": "01_样片/1x_工坊演示.mp4",
+   "verifiedHand": [
+    {
+     "frame": 554,
+     "operatorPose": 251,
+     "distinctPixels": 209,
+     "errorToFixed": 6.537,
+     "errorToOld": 79.083
+    },
+    {
+     "frame": 555,
+     "operatorPose": 252,
+     "distinctPixels": 215,
+     "errorToFixed": 6.271,
+     "errorToOld": 78.932
+    },
+    {
+     "frame": 556,
+     "operatorPose": 253,
+     "distinctPixels": 226,
+     "errorToFixed": 6.264,
+     "errorToOld": 77.969
+    },
+    {
+     "frame": 557,
+     "operatorPose": 255,
+     "distinctPixels": 246,
+     "errorToFixed": 5.768,
+     "errorToOld": 76.562
+    },
+    {
+     "frame": 558,
+     "operatorPose": 256,
+     "distinctPixels": 254,
+     "errorToFixed": 5.567,
+     "errorToOld": 76.412
+    },
+    {
+     "frame": 559,
+     "operatorPose": 257,
+     "distinctPixels": 267,
+     "errorToFixed": 5.697,
+     "errorToOld": 74.23
+    },
+    {
+     "frame": 560,
+     "operatorPose": 259,
+     "distinctPixels": 265,
+     "errorToFixed": 5.491,
+     "errorToOld": 76.364
+    }
+   ]
+  },
+  {
+   "video": "1x_米白演示.mp4",
+   "frames": 2442,
+   "fps": 60,
+   "sourceFrames": [
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560
+   ],
+   "closedGop": [
+    540,
+    599
+   ],
+   "identicalVideoPacketsOutside": 2382,
+   "identicalAudioPackets": 1909,
+   "previousSHA256": "1c6daf3ce9c3741b546a3cd14f4e313f229933b5b5575d53e01d71ce11606ef9",
+   "currentSHA256": "cf08d9836e5128fada06b341e8d8d211138e1b46758f32c72cf3c72d08ea1269",
+   "relative": "01_样片/1x_米白演示.mp4",
+   "verifiedHand": [
+    {
+     "frame": 554,
+     "operatorPose": 251,
+     "distinctPixels": 348,
+     "errorToFixed": 4.888,
+     "errorToOld": 66.748
+    },
+    {
+     "frame": 555,
+     "operatorPose": 252,
+     "distinctPixels": 359,
+     "errorToFixed": 4.473,
+     "errorToOld": 66.567
+    },
+    {
+     "frame": 556,
+     "operatorPose": 253,
+     "distinctPixels": 369,
+     "errorToFixed": 4.35,
+     "errorToOld": 65.968
+    },
+    {
+     "frame": 557,
+     "operatorPose": 255,
+     "distinctPixels": 402,
+     "errorToFixed": 4.493,
+     "errorToOld": 64.82
+    },
+    {
+     "frame": 558,
+     "operatorPose": 256,
+     "distinctPixels": 402,
+     "errorToFixed": 4.501,
+     "errorToOld": 65.878
+    },
+    {
+     "frame": 559,
+     "operatorPose": 257,
+     "distinctPixels": 414,
+     "errorToFixed": 4.655,
+     "errorToOld": 65.302
+    },
+    {
+     "frame": 560,
+     "operatorPose": 259,
+     "distinctPixels": 429,
+     "errorToFixed": 4.441,
+     "errorToOld": 65.077
+    }
+   ]
+  },
+  {
+   "video": "1x_02_工坊全景_游戏合成.mp4",
+   "frames": 2442,
+   "fps": 60,
+   "sourceFrames": [
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560
+   ],
+   "closedGop": [
+    540,
+    599
+   ],
+   "identicalVideoPacketsOutside": 2382,
+   "identicalAudioPackets": 0,
+   "previousSHA256": "ce88f0a10d5b5c3a32aac7cf5466a5e9051827976b6f97f876a23197ac463f95",
+   "currentSHA256": "0ee7c839750e9a75c0f4a0111e7a865a3ebdc4c8c74a681af695399c04fd80cf",
+   "relative": "02_动画/全程对轨_60fps/1x_02_工坊全景_游戏合成.mp4",
+   "verifiedHand": [
+    {
+     "frame": 554,
+     "operatorPose": 251,
+     "distinctPixels": 368,
+     "errorToFixed": 4.721,
+     "errorToOld": 79.242
+    },
+    {
+     "frame": 555,
+     "operatorPose": 252,
+     "distinctPixels": 393,
+     "errorToFixed": 4.687,
+     "errorToOld": 77.573
+    },
+    {
+     "frame": 556,
+     "operatorPose": 253,
+     "distinctPixels": 394,
+     "errorToFixed": 4.56,
+     "errorToOld": 78.506
+    },
+    {
+     "frame": 557,
+     "operatorPose": 255,
+     "distinctPixels": 439,
+     "errorToFixed": 4.689,
+     "errorToOld": 76.303
+    },
+    {
+     "frame": 558,
+     "operatorPose": 256,
+     "distinctPixels": 455,
+     "errorToFixed": 4.499,
+     "errorToOld": 75.248
+    },
+    {
+     "frame": 559,
+     "operatorPose": 257,
+     "distinctPixels": 464,
+     "errorToFixed": 4.742,
+     "errorToOld": 75.206
+    },
+    {
+     "frame": 560,
+     "operatorPose": 259,
+     "distinctPixels": 474,
+     "errorToFixed": 4.314,
+     "errorToOld": 75.403
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+using System;
+using System.IO;
+using System.IO.Compression;
+using System.Reflection;
+class Compare {
+ static void Main(string[] args){
+  if(args.Length!=2)throw new ArgumentException("Expected mod DLL and archive root");
+  var asm=Assembly.Load(File.ReadAllBytes(args[0]));
+  var taps=asm.GetType("Solemn.ButtonTap");
+  var stage=taps.GetMethod("Stage",BindingFlags.NonPublic|BindingFlags.Static);
+  var copy=taps.GetMethod("Copy",BindingFlags.NonPublic|BindingFlags.Static);
+  int pressed=0,tapFrames=0;
+  var type=asm.GetType("Solemn.FrameStream");
+  var seek=type.GetMethod("Seek");
+  var pause=asm.GetType("Solemn.PausedFrame").GetMethod("Render",BindingFlags.Static|BindingFlags.NonPublic);
+  using(var load=(IDisposable)Activator.CreateInstance(type,new object[]{"load"}))
+  using(var ready=(IDisposable)Activator.CreateInstance(type,new object[]{"ready"})){
+   seek.Invoke(load,new object[]{119});
+   var orig=(byte[])type.GetField("Pixels").GetValue(load);
+   var pixels=(byte[])type.GetField("Pixels").GetValue(ready);
+   int changes=0;
+   if((int)type.GetProperty("Count").GetValue(ready,null)!=60)throw new Exception("Ready length");
+   for(int n=0;n<60;n++){
+    seek.Invoke(ready,new object[]{n});
+    for(int i=0;i<orig.Length;i++){
+     if(orig[i]==pixels[i])continue;
+     int x=(i/4)%660,y=509-i/2640;
+     if(x<94||x>133||y<336||y>351||n==0||n==59)throw new Exception("Outside ready display: "+n);
+     changes++;
+    }
+   }
+   if(changes<5000)throw new Exception("Ready still");
+   Console.WriteLine("Ready 60 OK, unchanged outside the display, loop closes");
+  }
+  foreach(var key in new[]{"printer","idle","curious","happy","wink","sleepy","load"}){
+   using(var rd=new BinaryReader(File.OpenRead(Path.Combine(args[1],key+".bin"))))
+   using(var stream=(IDisposable)Activator.CreateInstance(type,new object[]{key})){
+    int len=rd.ReadInt32()*rd.ReadInt32()*4,count=rd.ReadInt32();
+    if((int)type.GetProperty("Count").GetValue(stream,null)!=count)throw new Exception(key);
+    byte[] expected=new byte[len],delta=new byte[len],actual=(byte[])type.GetField("Pixels").GetValue(stream);
+    int[] samples={0,count/2,count-1};byte[][] copies=new byte[3][];
+    for(int n=0;n<count;n++){
+     int l=rd.ReadInt32();
+     if(l!=0)using(var z=new DeflateStream(new MemoryStream(rd.ReadBytes(l)),CompressionMode.Decompress)){
+      int q=0;while(q<len){int b=z.Read(delta,q,len-q);if(b==0)throw new EndOfStreamException();q+=b;}
+      for(int j=0;j<len;j++)expected[j]^=delta[j];
+     }
+     seek.Invoke(stream,new object[]{n});Check(expected,actual,key,n);
+     if(key=="printer"){
+      int t=(int)stage.Invoke(null,new object[]{n});
+      if(t>0){
+       if(t==1)pressed++;
+       tapFrames++;
+       if(n<215||n>484||t>8)throw new Exception("Out of bounds tap");
+       var before=(byte[])actual.Clone();
+       copy.Invoke(null,new object[]{actual,t});
+       int green=0,diff=0;
+       for(int j=0;j<actual.Length;j+=4){
+        int col=(j/4)%660,row=509-j/2640;
+        if(actual[j]!=before[j]||actual[j+1]!=before[j+1]||actual[j+2]!=before[j+2]||actual[j+3]!=before[j+3]){
+         if(col<77||col>108||row<395||row>426)throw new Exception("Outside button");
+         if(actual[j+1]>actual[j]+40)green++;
+         diff++;
+        }
+       }
+       if(diff==0||(t==2&&green<12))throw new Exception("No feedback "+n);
+       copy.Invoke(null,new object[]{actual,0});
+       for(int j=0;j<actual.Length;j++)if(actual[j]!=before[j])throw new Exception("Decoder contamination");
+      }
+      foreach(string mode in n<495?new[]{"power","away2","away3"}:new[]{"power"}){
+       var paused=(byte[])pause.Invoke(null,new object[]{actual,n,mode});
+       if(paused.Length!=len)throw new Exception("Pause length");
+       int red=0;
+       for(int y=323;y<369;y++)for(int x=88;x<143;x++){
+        int j=((509-y)*660+x)*4;
+        if(paused[j+1]>150&&paused[j+1]>paused[j+2]+15&&paused[j+1]>paused[j]-3)throw new Exception("Residual glow "+n);
+        if(paused[j]>215&&paused[j+1]<140)red++;
+       }
+       if(mode!="power"&&red<75)throw new Exception("Missing face "+n);
+       if(n>=120&&n<180){
+        for(int y=238;y<360;y++)for(int x=251;x<371;x++){
+         int j=((509-y)*660+x)*4;
+         if(paused[j]!=actual[j]||paused[j+1]!=actual[j+1]||paused[j+2]!=actual[j+2])throw new Exception("Wrong tray "+n);
+        }
+       }
+      }
+      Check(expected,actual,key,n);
+     }
+     for(int k=0;k<3;k++)if(samples[k]==n)copies[k]=(byte[])actual.Clone();
+    }
+    foreach(int k in new[]{1,0,2,0,1}){seek.Invoke(stream,new object[]{samples[k]});Check(copies[k],actual,key,samples[k]);}
+    if(key=="printer"){
+     if(pressed!=17||tapFrames!=136)throw new Exception("Wrong number of button taps");
+     Console.WriteLine("17 green taps across 136 frames, exact frame restoration verified.");
+    }
+    Console.WriteLine(key+" "+count+" OK");
+   }
+  }
+ }
+ static void Check(byte[] x,byte[] y,string key,int n){for(int i=0;i<x.Length;i++)if(x[i]!=y[i]){
+   int col=(i/4)%660,row=509-i/2640;
+   if(key=="printer"&&n>=88&&n<503&&col>=79&&col<=98&&row>=318&&row<=335)continue;
+   throw new Exception(key+" "+n+" "+i);
+  }}
+}

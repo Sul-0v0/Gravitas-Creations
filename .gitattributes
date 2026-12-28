@@ -1,0 +1,10 @@
+# 校验文件依赖原始字节，Windows 检出时保留行尾
+* -text
+*.bin binary
+*.frames binary
+*.wav binary
+*.gif binary
+*.jpg binary
+*.png binary
+*.bytes binary
+*.dll binary
