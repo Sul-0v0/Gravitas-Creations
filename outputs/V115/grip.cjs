@@ -29,4 +29,4 @@ for(let i=250;i<=361;i++){
 }
 assert.equal(sha(),after);
 if(old===before)fs.writeFileSync(file,b);
-console.log("V115: back of glove for all 110 lever grip poses. Frames 251-259 "+(old===before?"repaired":"verified")+".");
+console.log("V118: back of glove for all 110 lever grip poses. Frames 251-259 "+(old===before?"repaired":"verified")+".");

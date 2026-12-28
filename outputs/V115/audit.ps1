@@ -4,9 +4,14 @@ $ErrorActionPreference='Stop'
 $base=(Resolve-Path -LiteralPath $Baseline).Path
 $ref=Get-Content -LiteralPath "$base/tests/v115-integrity.json" -Raw | ConvertFrom-Json -AsHashtable
 if($ref.release -ne 'V115' -or $ref.files.Count -lt 100 -or $ref.resources.Count -ne 71){throw 'Unexpected V115 reference data'}
+$changes=Get-Content -LiteralPath "$base/tests/v118-changes.json" -Raw | ConvertFrom-Json -AsHashtable
+foreach($key in $changes.Keys){
+ if((!$ref.files.ContainsKey($key) -and $key -cne 'SandboxCollection.cs') -or $key -notmatch '^(?:[^/]+\.cs|Mod/mod_info\.yaml)$'){throw "Invalid V118 change: $key"}
+ $ref.files[$key]=$changes[$key]
+}
 foreach($kv in $ref.files.GetEnumerator()){
  $f=Join-Path $PSScriptRoot $kv.Key
- if((Get-FileHash -LiteralPath $f).Hash -ne $kv.Value){throw "V115 source or resource changed: $($kv.Key)"}
+ if((Get-FileHash -LiteralPath $f).Hash -ne $kv.Value){throw "V118 source or resource changed: $($kv.Key)"}
 }
 $baseSources=@($ref.files.Keys|Where-Object {$_ -match '^[^/]+\.cs$'})
 if(Compare-Object $baseSources @(Get-ChildItem -LiteralPath $PSScriptRoot -File -Filter '*.cs' -Name)){throw 'Unexpected source file list'}
@@ -23,5 +28,6 @@ foreach($key in $names){
  if($h -ne $ref.resources[$key] -or $h -ne $ref.files[$file]){throw "Bad resource: $key"}
 }
 $cfg=Get-Content -Raw -LiteralPath "$PSScriptRoot/Mod/mod_info.yaml"
-if($cfg -notmatch '(?m)^version: 0\.115\.0\s*$'){throw 'Incorrect release version'}
-"V115 reference PASS. All 71 resources, 58 sounds, 13 animations, input files and interface data match the released build."
+if($cfg -notmatch '(?m)^version: 0\.118\.0\s*$'){throw 'Incorrect release version'}
+if($cfg -match 'requiredDlcIds|forbiddenDlcIds|supportedContent'){throw 'Unexpected DLC restrictions'}
+"V118 inputs PASS. All 71 embedded resources (58 sounds, 13 animations) match V115."

@@ -33,7 +33,7 @@ namespace Solemn {
   internal PrinterAudio(Action<string> log,Action<string> warning){report=log;warn=warning;}
   static void Check(RESULT r){if(r!=RESULT.OK)throw new InvalidOperationException(r.ToString());}
   void Warn(string key,string why){
-   if(warnings.Add(key))warn("[Solemn115] "+key+" "+why);
+   if(warnings.Add(key))warn("[Solemn118] "+key+" "+why);
   }
   internal void Attach(Studio studio){
    if(!attached){attached=true;users++;}
@@ -44,7 +44,7 @@ namespace Solemn {
      Check(studio.getBus(BusPath,out bus));
     Check(bus.lockChannelGroup());
     locked=true;
-    report("[Solemn115] PCM mixer attached to "+BusPath);
+    report("[Solemn118] PCM mixer attached to "+BusPath);
    }catch(Exception e){Warn("bus",e.Message);}
   }
   static Sound Clip(string key){
@@ -111,7 +111,7 @@ namespace Solemn {
     if(measured.Add(v.sample)){
      ChannelGroup group;float aud=0;
      if(bus.getChannelGroup(out group)==RESULT.OK)group.getAudibility(out aud);
-     report("[Solemn115] PCM "+v.sample+" voicePeak="+peak.ToString("0.00000")+" busAudibility="+aud.ToString("0.000")+" track="+v.track);
+     report("[Solemn118] PCM "+v.sample+" voicePeak="+peak.ToString("0.00000")+" busAudibility="+aud.ToString("0.000")+" track="+v.track);
     }
    }
    paused=pause&&Playing;

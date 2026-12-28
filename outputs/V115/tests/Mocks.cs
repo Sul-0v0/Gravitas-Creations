@@ -117,7 +117,11 @@ namespace Solemn {
   public bool Step(float dt){if(active)elapsed+=dt;return false;}
   public void Stop(){active=false;}
  }
- class Registry{public const string Mug="artifact_officemug";}
+ class Registry{
+  public const string Mug="artifact_officemug";
+  public static bool UsesAnalysis=true;
+  public static string OperatorPerk{get{return UsesAnalysis?"CanStudyArtifact":"CanArtOkay";}}
+ }
  class Machine{
   internal ReelPose Wheel;
   public static int spawned,draws,shows,hides;
@@ -140,6 +144,7 @@ namespace Solemn {
  public partial class PrintQueue:ComplexFabricator{
   public static PrintQueue Shared=new PrintQueue();
   public Storage buildStorage=new Storage();
+  public bool SafeBatch(Storage store){return true;}
   public Printer driver;
   public ComplexRecipe CurrentWorkingOrder;
   public ComplexRecipe recipe=new ComplexRecipe{id="artifact_test"};
@@ -213,6 +218,27 @@ namespace Solemn {
    }
    DiscoveredResources.found=true;
    Console.WriteLine("Four option combinations, arrows, infinity, old queue and other buildings OK");
+  }
+  static void CheckBaseGame(){
+   Registry.UsesAnalysis=false;
+   ArtifactSelector.Instance=null;
+   var resources=DiscoveredResources.Instance;
+   DiscoveredResources.Instance=null;
+   var q=new PrintQueue();
+   q.recipe.amount=3;
+   q.RemoveLockedOrders();
+   Require(q.recipe.amount==3&&!Eligible("artifact_test"),"wait for discovery data");
+   DiscoveredResources.Instance=resources;
+   DiscoveredResources.found=false;
+   q.RemoveLockedOrders();
+   Require(q.recipe.amount==0&&!Eligible("artifact_test"),"remove locked orders without analysis");
+   DiscoveredResources.found=true;
+   Require(Eligible("artifact_test")&&Eligible("keepsake_test")&&!Eligible(Registry.Mug),"base discoveries");
+   SpeedCheck(1);SpeedCheck(2);SpeedCheck(3);
+   Registry.UsesAnalysis=true;
+   Require(!Eligible("artifact_test"),"no discovery bypass in Spaced Out!");
+   ArtifactSelector.Instance=new ArtifactSelector();
+   Console.WriteLine("Base game without ArtifactSelector: save restore, locks and 1/2/3x complete orders OK");
   }
   static void CheckFlight(){
    foreach(int speed in new[]{1,2,3})for(int cut=571;cut<=653;cut++){
@@ -335,6 +361,7 @@ namespace Solemn {
    try{TestSound();}catch(Exception ex){Console.WriteLine(ex.GetType().Name+" "+ex.Message);Environment.Exit(1);}CheckIntro();
    CheckFlight();
    CheckLocks();
+   CheckBaseGame();
    SpeedCheck(1);SpeedCheck(2);SpeedCheck(3);
    Speed(3);GameObject.mockPower=new Operational();PrintQueue.Shared=new PrintQueue();
    var w=new WorkerBase();var p=new Printer();p.product="artifact_test";p=p.Reload();
@@ -371,7 +398,7 @@ namespace Solemn {
    p.Advance(121);Require(q.dispatch==2&&q.CanDispatch(),"next");
    p.Arrive(w);p.Advance(100);p.Leave(w);r.amount=0;q.CurrentWorkingOrder=null;
    p.Advance(800);Require(q.commits==1&&p.phase==Phase.Empty&&!p.power.active,"cancel");
-   Console.WriteLine("V115 power, absence, queued work, saves, cancellation and speed switching passed");
+   Console.WriteLine("V118 power, absence, queued work, saves, cancellation and speed switching passed");
   }
  }
 }

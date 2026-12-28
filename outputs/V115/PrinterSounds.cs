@@ -159,7 +159,7 @@ namespace Solemn {
   Vector3 origin;
   internal void Attach(){
    try{audio.Attach(FMODUnity.RuntimeManager.StudioSystem);}
-   catch(Exception e){if(Cue.Warned.Add("attach"))Debug.LogWarning("[Solemn115] "+e.Message);}
+   catch(Exception e){if(Cue.Warned.Add("attach"))Debug.LogWarning("[Solemn118] "+e.Message);}
   }
   internal void Detach(){audio.Detach();}
   internal void Stop(){if(audio.Playing)audio.Tick(false,true);}
@@ -200,8 +200,14 @@ namespace Solemn {
     pan+=cue.Offset*(1-Math.Abs(pan));
     if(audio.PlayTrack(cue.Sample,level,cue.Pitch,pan,cue.Track))return;
     if(cue.Backup<0)return;
-    var native=backup[cue.Backup];
-    if(Cue.Warned.Add("native"))Debug.LogWarning("[Solemn115] Buildings bus unavailable, using V101 native fallback");
+    // The material research station's fallback events only exist in Spaced Out!
+    int index=cue.Backup;
+    if(!Registry.UsesAnalysis){
+     if(index==6)index=3;
+     if(index==10)index=9;
+    }
+    var native=backup[index];
+    if(Cue.Warned.Add("native"))Debug.LogWarning("[Solemn118] Buildings bus unavailable, using V101 native fallback");
     var reference=new FMODUnity.EventReference{Guid=FMOD.GUID.Parse(native.Id)};
     var voice=KFMOD.BeginOneShot(reference,pos,native.Gain*volume);
     if(!voice.isValid())voice=KFMOD.BeginOneShot(native.Path,pos,native.Gain*volume);
@@ -213,15 +219,15 @@ namespace Solemn {
      // this instance only, leaving spatialization and user buses intact.
      var speedResult=voice.setParameterByName("Speed",1f,true);
      if(speedResult!=FMOD.RESULT.OK&&Cue.Warned.Add("speed:"+native.Id))
-      Debug.LogWarning("[Solemn115] "+native.Path+" Speed: "+speedResult);
+      Debug.LogWarning("[Solemn118] "+native.Path+" Speed: "+speedResult);
      result=voice.start();
     }finally{voice.release();}
     if(result!=FMOD.RESULT.OK)throw new InvalidOperationException(result.ToString());
     if(Cue.Reported.Add(native.Id)){
-     Debug.Log("[Solemn115] fallback started "+native.Path+" gain="+native.Gain+" pos="+pos);
+     Debug.Log("[Solemn118] fallback started "+native.Path+" gain="+native.Gain+" pos="+pos);
     }
    }catch(Exception e){
-    if(Cue.Warned.Add(cue.Sample))Debug.LogWarning("[Solemn115] "+cue.Sample+" "+e.Message);
+    if(Cue.Warned.Add(cue.Sample))Debug.LogWarning("[Solemn118] "+cue.Sample+" "+e.Message);
    }
   }
  }

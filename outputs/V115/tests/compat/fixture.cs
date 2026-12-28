@@ -73,7 +73,7 @@ namespace Solemn {
   }
   public static void Main(string[] args){
    byte[] raw=Native(args[0]);Pass("actual serialized KAnimFile directory and ANIM bytes");
-   var asm=Assembly.LoadFile(Path.GetFullPath(Path.Combine(args[1],"Mod/SolemnCreations.dll")));
+   var asm=Assembly.LoadFile(Path.GetFullPath(args[2]));
    var old=asm.GetType("Solemn.Append").GetMethod("Join");
    Entry.Data=File.ReadAllBytes(Path.Combine(args[1],"pose.bin"));
    int off=24+Read(Entry.Data,16);
@@ -82,7 +82,7 @@ namespace Solemn {
    var expected=(byte[])old.Invoke(null,new object[]{raw,Entry.Data});
    var joined=Patch(raw,Home);
    Assert(Same(joined,expected)&&Same(untouched,raw)&&Same(pose,Entry.Data),"original differs");
-   Pass("V115 released Join identical across all "+joined.Length+" output bytes, input arrays intact");
+   Pass("Reference Join identical across all "+joined.Length+" output bytes, input arrays intact");
    Assert(Same(Patch(raw,null),expected),"no path");
    Pass("stripped directory with exact known original");
    Skip(raw,Home+"_other","foreign path, exact original bytes");

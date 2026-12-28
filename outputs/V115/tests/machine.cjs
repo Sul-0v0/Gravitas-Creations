@@ -1,6 +1,6 @@
 // Original printer layers in the project only. No game character or atlas dependency.
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'../../..'), W=path.join(root,'work','graphics'), V=path.join(root,'outputs/V115'), out=path.join(root,'宣传片素材');
+const root=path.resolve(__dirname,'../../..'), W=path.join(root,'work','graphics'), V=path.resolve(__dirname,'..'), out=path.join(root,'宣传片素材');
 const join=(...p)=>path.join(...p), dir=f=>{fs.mkdirSync(f,{recursive:true});return f};
 const {Resvg}=require(join(root,'work/package/resvgjs.win32-x64-msvc.node'));
 const early=require(join(root,'work/art/display/controls.cjs'));

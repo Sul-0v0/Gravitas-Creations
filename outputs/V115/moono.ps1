@@ -60,17 +60,19 @@ function Test-PrinterBindings {
  $expected=@{
   ComplexFabricator=@(
    'Void UpdateChore()','Void CreateChore()',
+   'Tag[] get_ForbiddenTags()','Void CancelWorkingOrder()','Void SetQueueDirty()',
    'Void SetRecipeQueueCount(ComplexRecipe, Int32)',
    'Void SetRecipeQueueCountInternal(ComplexRecipe, Int32)',
    'Void IncrementRecipeQueueCount(ComplexRecipe)',
    'Void DecrementRecipeQueueCount(ComplexRecipe, Boolean)'
   )
   ComplexFabricatorSideScreen=@(
+   'Void RefreshIngredientAvailabilityVis()',
    'Boolean AnyRecipeRequirementsDiscovered(ComplexRecipe)',
    'Boolean AllRecipeRequirementsDiscovered(ComplexRecipe)'
   )
   ComplexRecipe=@('System.String GetUIName(Boolean)')
-  SelectedRecipeQueueScreen=@('Void RefreshQueueCountDisplay()','Void OnCmpDisable()')
+  SelectedRecipeQueueScreen=@('Void RefreshQueueCountDisplay()','Void OnCmpDisable()','System.String GetIngredientDescription(RecipeElement, Boolean ByRef)','Void RefreshIngredientDescriptors()')
   LegacyModMain=@(
    'Void LoadBuildings(System.Collections.Generic.List`1[System.Type])',
    'Void LoadEntities(System.Collections.Generic.List`1[System.Type])'
@@ -79,6 +81,7 @@ function Test-PrinterBindings {
   CameraController=@('Boolean IsVisiblePosExtended(UnityEngine.Vector3)')
   KBatchedAnimController=@('Boolean ApplySymbolOverrides()')
   Pickupable=@('Void OnSpawn()')
+  SandboxToolParameterMenu=@('Void ConfigureEntitySelector()')
  }
  $count=0
  foreach($name in $expected.Keys){
@@ -94,6 +97,8 @@ function Test-PrinterBindings {
   }
  }
  $fields=@{
+  'ComplexFabricatorSideScreen.targetFab'='ComplexFabricator'
+  'ComplexFabricatorSideScreen.recipeScreen'='SelectedRecipeQueueScreen'
   'SelectedRecipeQueueScreen.target'='ComplexFabricator'
   'SelectedRecipeQueueScreen.selectedRecipeCategoryID'='System.String'
   'SpaceArtifact.loadCharmed'='System.Boolean'

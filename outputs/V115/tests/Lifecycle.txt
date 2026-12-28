@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 class Tag {}
+class Registry {public static bool UsesAnalysis=true;}
 class DecorProvider {}
 class SpaceArtifact {
  public bool isSpawned;
@@ -42,6 +43,13 @@ class Lifecycle {
   if(alive.artifact.removed!=1||alive.artifact.loadCharmed)throw new Exception("late");
   FinishArtifact(new GameObject(),id);
   if(Debug.warnings!=0)throw new Exception("keepsake");
+  Registry.UsesAnalysis=false;
+  foreach(bool spawned in new[]{true,false}){
+   var vanilla=new GameObject{artifact=new SpaceArtifact{isSpawned=spawned,loadCharmed=false}};
+   FinishArtifact(vanilla,id);
+   if(vanilla.artifact.tier!=Assets.prefab.artifact.tier||vanilla.artifact.removed!=0)throw new Exception("vanilla");
+  }
+  Registry.UsesAnalysis=true;
   FinishArtifact(new GameObject{artifact=new SpaceArtifact(),decor=null},id);
   Assets.prefab=null;
   FinishArtifact(new GameObject{artifact=new SpaceArtifact()},id);

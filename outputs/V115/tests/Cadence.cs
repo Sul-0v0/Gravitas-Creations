@@ -61,7 +61,7 @@ namespace Solemn {
     foreach(int hz in new[]{24,30,50,60,90,120,144})for(int mode=1;mode<=6;mode++)for(int phase=0;phase<4;phase++)Trial(item[0],hz,mode,phase);
    }
    Check(cases==6888&&potMin>.45f&&potMax<.66f,"missing scenarios");
-   Console.WriteLine("V115 deterministic regression. Native 30 Hz gravity model. Independent game run is in game-fall.json.");
+   Console.WriteLine("V118 deterministic regression. Native 30 Hz gravity model. Independent game run is in game-fall.json.");
    Console.WriteLine("PASS: 41 products x 7 render rates (24,30,50,60,90,120,144 Hz) x 6 speed patterns (1,2,3,3-1-2,1-3-1,variable) x 4 physics clock offsets = {0} cases.",cases);
    Console.WriteLine("Checked {0} pause samples and {1} gravity steps. Original horizontal velocity, one apex, small until contact, constant pivot, one pop, restored.",pauses,ticks);
    Console.WriteLine("Visible descent range for the teapot = {0:F4} to {1:F4} seconds. All items = {2:F4} to {3:F4} seconds.",potMin,potMax,min,max);

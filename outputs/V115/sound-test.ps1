@@ -71,5 +71,5 @@ $rows=foreach($speed in 1,2,3){
 }
 $rows | Export-Csv -LiteralPath "$out/verification.tsv" -Delimiter ([char]9) -NoTypeInformation -Encoding utf8
 $rows | Format-Table -AutoSize
-Copy-Item -LiteralPath "$out/mix3-normal.wav" -Destination "$Root/Printer-V115-3x.wav" -Force
+Copy-Item -LiteralPath "$out/mix3-normal.wav" -Destination "$Root/Printer-V118-3x.wav" -Force
 'FMOD checks passed for all scores, channel meters, stereo orientation, isolated events, mute and pause.'

@@ -160,7 +160,7 @@ namespace Solemn{
    if(speed==3)Require(peakTracks>1,"no cross-track overlap at 3x");
    rows.Add((KFMOD.now+.2f).ToString("F4",System.Globalization.CultureInfo.InvariantCulture));
    System.IO.File.WriteAllLines("tests/mix"+speed+".score",rows);
-   Console.WriteLine("V115 "+speed+"x: "+hits.Count+" events, "+PrinterAudio.Tracks.Length+" tracks, max "+peakTracks+" overlapping tracks");
+   Console.WriteLine("V118 "+speed+"x: "+hits.Count+" events, "+PrinterAudio.Tracks.Length+" tracks, max "+peakTracks+" overlapping tracks");
    return new List<PrinterAudio.Hit>(hits);
   }
   static void CheckSoundPhase(List<PrinterAudio.Hit> reference,bool loading,int until,string stage){
@@ -230,6 +230,10 @@ namespace Solemn{
    RunAudioFrames(new PrinterSounds(),coord,1);
    string[] native=KFMOD.played.ToArray();
    Require(native.Length>0&&native.Length<=scores[1].Count&&KFMOD.releases==native.Length,"native fallback count/release");
+   Registry.UsesAnalysis=false;
+   BeginAudioRun();RunAudioFrames(new PrinterSounds(),coord,1);
+   Require(KFMOD.played.Count==native.Length&&!KFMOD.played.Exists(s=>s.Contains("/expansion1/")),"base game fallback");
+   Registry.UsesAnalysis=true;
    BeginAudioRun();KFMOD.invalid=true;
    RunAudioFrames(new PrinterSounds(),coord,1);
    Require(KFMOD.played.Count==native.Length&&KFMOD.fallback==native.Length&&KFMOD.releases==native.Length,"path fallback");
@@ -265,7 +269,7 @@ namespace Solemn{
     CheckSoundPhase(expected,false,717,"reset"+context);
     p.OnCleanUp();
    }
-   Console.WriteLine("V115 contacts, multi-track overlap, 9 frame/speed combinations, switches, outage, reload, pause, visibility, mute and native fallback OK");
+   Console.WriteLine("V118 contacts, multi-track overlap, 9 frame/speed combinations, switches, outage, reload, pause, visibility, mute and native fallback OK");
   }
  }
 }

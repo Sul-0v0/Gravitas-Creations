@@ -12,7 +12,7 @@ param(
 $ErrorActionPreference='Stop'
 $base=$PSScriptRoot
 $source="$base\outputs\V115"
-if(!$OutputDirectory){$OutputDirectory=Join-Path (Split-Path $base -Parent) ('V115_重建_'+(Get-Date -Format yyyyMMdd-HHmmss))}
+if(!$OutputDirectory){$OutputDirectory=Join-Path (Split-Path $base -Parent) ('V118_重建_'+(Get-Date -Format yyyyMMdd-HHmmss))}
 $work=[IO.Path]::GetFullPath($OutputDirectory,$PWD.ProviderPath)
 if(Test-Path -LiteralPath $work){throw '为防止覆盖，请给出一个全新的输出目录。'}
 if($work.StartsWith($base+'\',[StringComparison]::OrdinalIgnoreCase)){throw '输出目录应位于归档目录之外。'}
@@ -24,8 +24,8 @@ if($ResvgModule){
  $expect=(Get-Content -Raw -LiteralPath "$base\材料盘复验.json"|ConvertFrom-Json).externalSha256
  if((Get-FileHash -LiteralPath $ResvgModule).Hash -ne $expect){throw '请使用经验证的 resvg-js 2.6.2 Windows x64 模块或省略该参数，沿用已烘焙文件。'}
 }
-function Copy-InputFile([string]$relative){
- $f="$work\$relative"
+function Copy-InputFile([string]$relative,[string]$destination="$work\$relative"){
+ $f=$destination
  $null=[IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($f))
  [IO.File]::Copy("$base\$relative",$f,$false)
 }
@@ -51,7 +51,7 @@ if($Full){
  $releaseDll="$refDir/player/SolemnCreations/SolemnCreations.dll"
  if((Get-FileHash -LiteralPath $releaseDll).Hash -ne $manifest.dll){throw 'V115 DLL 不匹配'}
 }
-$w=Join-Path $work 'outputs\V115'
+$w=Join-Path $work 'outputs\V118'
 $null=[IO.Directory]::CreateDirectory("$work\work\release115")
 foreach($f in Get-ChildItem -LiteralPath $source -Recurse -File){
  $rel=[IO.Path]::GetRelativePath($source,$f.FullName)
@@ -59,7 +59,7 @@ foreach($f in Get-ChildItem -LiteralPath $source -Recurse -File){
  if($rel -match '^tests\\' -and $f.Extension -notin '.cs','.txt','.stub','.ps1','.cjs','.json','.score','.csv','.cue','.bin'){continue}
  if($rel -notmatch '^(tests|Mod|audio)\\' -and $f.Extension -notin '.cs','.ps1','.cjs','.frames','.bin','.txt'){continue}
  if($rel -eq 'reel.bin' -and $ResvgModule){continue}
- Copy-InputFile "outputs\V115\$rel"
+ Copy-InputFile "outputs\V115\$rel" "$w\$rel"
 }
 if($ResvgModule){
  $deps=Get-Content -LiteralPath "$base\材料盘复验.json" -Raw|ConvertFrom-Json
@@ -93,7 +93,7 @@ try {
  $gate = & "$w\tests\gate-tests\Test-DlcGate.ps1" -Source "$w\Registry.cs" -SaveReport
  ($gate -join [Environment]::NewLine) -split '\r?\n' | Select-Object -First 4
  if($Full){
-  & "$w\tests\compat\check.ps1" -GameData $GameData -Baseline $w
+  & "$w\tests\compat\check.ps1" -GameData $GameData -Baseline $w -ReferenceDll $releaseDll
   & "$w\verify.ps1" -Baseline "$refDir/outputs/V115/tests/reference"
   & "$w\tests\perf\run.ps1" -Baseline $releaseDll -Candidate "$w\Mod\SolemnCreations.dll" -Rounds 3
   & "$w\sound-test.ps1"
@@ -104,7 +104,12 @@ try {
   }
   "All three stereo mixes are byte-identical to the V115 masters."
  }
- if($MoonoPlayer){ & "$w\moono.ps1" -PlayerRoot $MoonoPlayer -Managed $localManagedPath }
+ if($MoonoPlayer){
+  & "$w\moono.ps1" -PlayerRoot $MoonoPlayer -Managed $localManagedPath
+  if(Test-Path -LiteralPath "$MoonoPlayer/Mono.Cecil.dll"){
+   & "$w\tests\gate-tests\Test-GameContent.ps1" -GameData $GameData -Cecil "$MoonoPlayer/Mono.Cecil.dll" -Mod "$w/Mod"
+  }
+ }
  & "$w\package.ps1"
- "完成。新编译的包位于 $w\SolemnCreations-V115.zip。对外分发仍请使用原始 V115 定稿包。"
+ "完成。新编译的包位于 $w\SolemnCreations-V118.zip。"
 }finally{Pop-Location}

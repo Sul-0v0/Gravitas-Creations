@@ -1,7 +1,8 @@
 param(
  [string]$GameData='E:/Steam/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data',
  [string]$Baseline=(Join-Path $PSScriptRoot '../..'),
- [string]$Source=(Join-Path $PSScriptRoot '../../Append.cs')
+ [string]$Source=(Join-Path $PSScriptRoot '../../Append.cs'),
+ [string]$ReferenceDll=(Join-Path $Baseline 'Mod/SolemnCreations.dll')
 )
 $ErrorActionPreference='Stop'
 $csc="$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
@@ -12,5 +13,5 @@ Set-Content -LiteralPath "$PSScriptRoot\entry.stub" -Value 'namespace Solemn { p
 if($LASTEXITCODE){throw 'Compile against game failed'}
 & $csc /nologo /optimize+ "/out:$PSScriptRoot\Check.exe" "$PSScriptRoot\fixture.cs" $Source
 if($LASTEXITCODE){throw 'Compile isolated fixture failed'}
-& "$PSScriptRoot\Check.exe" $GameData $Baseline
+& "$PSScriptRoot\Check.exe" $GameData $Baseline $ReferenceDll
 if($LASTEXITCODE){throw 'Compatibility checks failed'}

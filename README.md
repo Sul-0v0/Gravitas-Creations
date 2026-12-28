@@ -2,23 +2,42 @@
 
 > 经鉴定，该设备制造的所有古董均生产于今天。
 
-[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3864638903) · [V115 玩家安装包](https://github.com/Sul-0v0/Gravitas-Creations/releases/download/v0.115.0/SolemnCreations-V115.zip) · [SHA-256 校验](docs/SHA256SUMS.txt)
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3864638903) · [版本下载](https://github.com/Sul-0v0/Gravitas-Creations/releases) · [更新日志](CHANGELOG.md) · [SHA-256 校验](docs/SHA256SUMS.txt)
 
-《缺氧》建筑模组。把两只办公马克杯交给**非正式制造机**，换一件指定藏品。原件留在展台上。默认可选已分析的工艺品和已发现的纪念品，共有 32 种工艺品和 9 种纪念品候选。
+《缺氧》建筑模组。把两只办公马克杯交给**非正式制造机**，换一件指定藏品。原件留在展台上。
+
+从 [V118（0.118.0）](https://github.com/Sul-0v0/Gravitas-Creations/releases/download/v0.118.0/SolemnCreations-V118.zip) 起，纯本体玩家无需购买任何 DLC 即可使用制造机。启用《眼冒金星！》时，作为原料的两只办公马克杯都要先分析去壳。
+
+| 游戏模式 | 解锁研究 | 在「操作」分类中找 | 工艺品默认开放条件 |
+| --- | --- | --- | --- |
+| 本体 | 火箭入门 | 虚拟天象仪旁 | 本存档已发现 |
+| 启用《眼冒金星！》 | 持久生命维持 | 工艺品分析站旁 | 本存档已分析 |
+
+纪念品在两种模式下均默认要求已发现。纯本体最多可复刻 27 种工艺品和 6 种纪念品，内容齐全时最多 32 种和 9 种。实际可选项取决于存档内容与进度。办公马克杯只作原料，本体的火箭返航时有机会带回。
+
+## 马克杯的分析奖励
+
+启用《眼冒金星！》后，两只办公马克杯都要先送到工艺品分析站去壳。分析过同类杯子只代表你见过它，每只新拿到的带壳杯仍有自己的分析奖励。制造机会等待两只已去壳的杯子，关闭收藏要求也不会消耗带壳杯。纯本体直接使用办公马克杯。
 
 ## 开第一单
 
-1. 订阅工坊，或从 Release 取 SolemnCreations-V115.zip，解压到文档下的 Klei/OxygenNotIncluded/mods/Local。检查 SolemnCreations/mod.yaml 所在层级，只启用一个来源。
-2. 完成「持久生命维持」研究，在「操作」分类里找到工艺品分析站旁的制造机。准备 4 × 3 格空间、1,200 千克精炼金属和 1,600 W 供电。
-3. 排入配方，安排有工艺品分析能力的复制人操作。可在模组选项调整藏品解锁条件和音量，修改后重启游戏。
+1. 订阅工坊或将 SolemnCreations-V118.zip 解压到文档下的 Klei/OxygenNotIncluded/mods/Local。检查 SolemnCreations/mod.yaml 所在层级，只启用一个来源。切换本体与扩展后，在对应模式的模组列表中确认已经勾选「庄严造物」。
+2. 按上表完成研究。准备 4 × 3 格空间、1,200 千克精炼金属和 1,600 W 供电。
+3. 排入配方，安排学会「美学设计」的复制人操作。本体请允许该复制人承担艺术工作。可在模组选项调整藏品解锁条件和音量，修改后重启游戏。关闭收藏限制仍只显示当前存档支持的物品。
+
+## 沙盒试机
+
+在沙盒模式里打开「生成器」，把分类列表拉到底，点办公马克杯图标「工艺品/纪念品」。可以生成两只办公马克杯和一件想复刻的藏品。只有当前存档启用的内容会出现。没启用水生星时，即使关掉两项收藏条件，制造机和这个分类里也都没有雪景球。
+
+V118 在构建 766861 的独立沙盒中实测。七项 DLC 全关时，分类显示 33 件藏品和办公马克杯，可直接用两只杯子打印茶壶。全开时，分类显示 41 件藏品和办公马克杯，雪景球、茶壶、飞机模型都成功打印。只有一只杯子去壳时，配方面板显示可用 1 只，订单等待第二只去壳杯。
 
 ## 继续开发
 
-游戏内部版本 0.115.0，静态 ID 保持 SolemnCreations。最低构建 763796，Mod API 2。V115 在游戏构建 766861 上要求启用《眼冒金星！》，检查其余四个内容包的所有权，跳过两个装扮包。以后新增内容以 [Registry.cs](outputs/V115/Registry.cs) 的实际判断为准。
+静态 ID 保持 SolemnCreations，最低构建 763796，Mod API 2。沿用原有的建筑 ID、配方 ID 和存档字段。开发目录继续使用 `outputs/V115` 路径，重建输出在新目录的 `outputs/V118`。详见[模式与配方测试](outputs/V115/tests/gate-tests/README.md)。
 
 | 工作 | 从这里开始 |
 | --- | --- |
-| 配方、解锁与排单 | [候选池](outputs/V115/Catalog.cs) · [配方](outputs/V115/Recipes.cs) · [设置](outputs/V115/PrinterOptions.cs) |
+| 配方、解锁与排单 | [候选池](outputs/V115/Catalog.cs) · [配方](outputs/V115/Recipes.cs) · [沙盒](outputs/V115/SandboxCollection.cs) · [设置](outputs/V115/PrinterOptions.cs) |
 | 机身与动作 | [绘图](work/art/body/art.cjs) · [运行状态](outputs/V115/Printer.cs) · [停机惯性](outputs/V115/ReelMotion.cs) · [落地回弹](outputs/V115/ProductReveal.cs) |
 | 音效 | [58 个游戏音效](outputs/V115/audio) · [播放调度](outputs/V115/PrinterSounds.cs) · [FMOD 接入](outputs/V115/PrinterAudio.cs) |
 
@@ -31,13 +50,13 @@ $game = 'E:/Steam/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data'
 ./独立重建.ps1 -GameData $game
 ~~~
 
-脚本在仓库旁新建工作副本并打包，不安装、不启动游戏。默认复用已烘焙的材料盘。重新绘制时可用 -ResvgModule 指定 [清单](材料盘复验.json) 中的 resvg-js 2.6.2 Windows x64 模块。重新编译可能改变 DLL 与 ZIP 的哈希，正式安装用 Release 中的原包。
+脚本在仓库旁新建工作副本并打包，不安装、不启动游戏。默认复用已烘焙的材料盘。重新绘制时可用 -ResvgModule 指定 [清单](材料盘复验.json) 中的 resvg-js 2.6.2 Windows x64 模块。重新编译可能改变 DLL 与 ZIP 的哈希。
 
-只做条件测试无需游戏。常规重建已包含资源、排单、材料盘和条件测试。-Full 仅供持有本地 V115-Studio.zip 动画与混音基准的作者使用，需将其和 Release 玩家包原样放入仓库下的 release 目录。
+只做条件测试无需游戏。常规重建已包含资源、排单、材料盘和条件测试。-Full 会与 V115 的画面和混音比对，需将 V115-Studio.zip 和 SolemnCreations-V115.zip 两份原包放入仓库下的 release 目录。
 
 ~~~powershell
 ./outputs/V115/tests/gate-tests/Test-DlcGate.ps1 -Source ./outputs/V115/Registry.cs
 # 作者附加验证：./独立重建.ps1 -GameData $game -Full
 ~~~
 
-重建脚本以 [V115 定稿指纹](outputs/V115/tests/v115-integrity.json) 为准。开发新版时可在重建副本的 outputs/V115 下修改源码，用 ./build.ps1 编译，再运行 ./test-orders.ps1 与 ./test-reel.ps1。保留 V115 指纹用于对照。
+重建脚本使用 [V115 定稿指纹](outputs/V115/tests/v115-integrity.json) 和 [V118 变更文件指纹](outputs/V115/tests/v118-changes.json)。全部 71 个内嵌动画与音效资源仍以 V115 为准。开发新版时可在重建副本的 outputs/V118 下修改源码，用 ./build.ps1 编译，再运行 ./test-orders.ps1 与 ./test-reel.ps1。

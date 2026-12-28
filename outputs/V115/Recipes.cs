@@ -12,27 +12,34 @@ namespace Solemn {
    foreach(var row in Catalog.Items){
     if(row[0]==Registry.Mug)continue;
     var id=new Tag(row[0]);
-    if(Assets.TryGetPrefab(id)==null)continue;
+    var prefab=Assets.TryGetPrefab(id);
+    if(prefab==null)continue;
+    var content=prefab.GetComponent<KPrefabID>();
+    if(content==null)continue;
     var src=new[]{new ComplexRecipe.RecipeElement(mug,2f)};
     var dst=new[]{new ComplexRecipe.RecipeElement(id,1f)};
     string key=ComplexRecipeManager.MakeRecipeID(Registry.ID,src,dst);
     if(ComplexRecipeManager.Get().GetRecipe(key)!=null)continue;
-    var recipe=new ComplexRecipe(key,src,dst);
+    // Prefabs load before the colony. Let GetRecipes filter each save's
+    // active DLC, even when both collection requirements are turned off.
+    var recipe=new ComplexRecipe(key,src,dst,content.GetRequiredDlcIds(),content.GetForbiddenDlcIds());
     recipe.fabricators=new List<Tag>{owner};
     recipe.time=Printer.WorkSeconds;
-    recipe.description="将两个办公马克杯复刻成"+row[1]+"。";
+    recipe.description=(Registry.UsesAnalysis?"用两只已去壳的办公马克杯复刻":"用两只办公马克杯复刻")+row[1]+"。";
     recipe.nameDisplay=ComplexRecipe.RecipeNameDisplay.Result;
     recipe.RequiresAllIngredientsDiscovered=true;
     recipe.sortOrder=n++;
    }
-   Debug.Log("[Solemn93] native recipes: "+n);
+   Debug.Log("[Solemn118] "+(Registry.UsesAnalysis?"Spaced Out!":"Base game")+" recipe candidates: "+n);
   }
   internal static string Output(ComplexRecipe r){return r.results[0].material.ToString();}
   static readonly Tag Owner=new Tag(Registry.ID);
   internal static bool Ours(ComplexRecipe r){
    return r!=null&&r.fabricators!=null&&r.fabricators.Count==1&&r.fabricators[0]==Owner;
   }
-  internal static bool Allowed(ComplexRecipe r){return r!=null&&Printer.Eligible(Output(r));}
+  internal static bool Allowed(ComplexRecipe r){
+   return r!=null&&Game.Instance!=null&&Game.IsCorrectDlcActiveForCurrentSave(r)&&Printer.Eligible(Output(r));
+  }
   internal static string LockMessage(string id){
    return id.StartsWith("keepsake_",StringComparison.Ordinal)?"纪念品未发现":"工艺品未发现";
   }
@@ -88,13 +95,70 @@ namespace Solemn {
    return q==null||q.CanDispatch();
   }
  }
+ // Use the native exclusion list so the material picker, sweepers and
+ // Duplicant fetches all check the actual mug, not its discovery record.
+ [HarmonyPatch(typeof(ComplexFabricator),"get_ForbiddenTags")]
+ static class MugExclusions {
+  static readonly Tag[] shells={GameTags.CharmedArtifact};
+  static void Postfix(ComplexFabricator __instance,ref Tag[] __result){
+   if(!(__instance is PrintQueue)||!Registry.UsesAnalysis)return;
+   if(__result==null||__result.Length==0){__result=shells;return;}
+   if(Array.IndexOf(__result,GameTags.CharmedArtifact)>=0)return;
+   var copy=new Tag[__result.Length+1];
+   __result.CopyTo(copy,0);copy[copy.Length-1]=GameTags.CharmedArtifact;
+   __result=copy;
+  }
+ }
+ // The detail tooltip uses an unfiltered WorldInventory.GetAmount even
+ // though the recipe list uses GetAmountWithoutTag.
+ [HarmonyPatch(typeof(SelectedRecipeQueueScreen),"GetIngredientDescription")]
+ static class MugDescription {
+  static readonly Tag mug=new Tag(Registry.Mug);
+  internal static float Available(ComplexFabricator machine){
+   // Match ComplexFabricatorSideScreen.HasAllRecipeRequirements. Once a
+   // mug is delivered it leaves public inventory and belongs to this order.
+   var blocked=machine.ForbiddenTags;
+   return machine.GetMyWorld().worldInventory.GetAmountWithoutTag(mug,true,blocked)
+    +machine.inStorage.GetAmountAvailable(mug,blocked)
+    +machine.buildStorage.GetAmountAvailable(mug,blocked);
+  }
+  static bool Prefix(ComplexFabricator ___target,ComplexRecipe.RecipeElement __0,ref bool __1,ref string __result){
+   var machine=___target as PrintQueue;
+   if(machine==null||!Registry.UsesAnalysis||__0.material.Name!=Registry.Mug)return true;
+   float count=Available(machine);
+   machine.visibleMugs=count;
+   __1=count>=__0.amount;
+   string need=GameUtil.GetFormattedByTag(__0.material,__0.amount,GameUtil.TimeSlice.None);
+   string have=GameUtil.GetFormattedByTag(__0.material,count,GameUtil.TimeSlice.None);
+   string line=GameUtil.SafeStringFormat(STRINGS.UI.UISIDESCREENS.FABRICATORSIDESCREEN.RECIPE_AVAILABLE,have);
+   __result=GameUtil.SafeStringFormat(STRINGS.UI.UISIDESCREENS.FABRICATORSIDESCREEN.RECIPE_REQUIREMENT,
+    "去壳办公马克杯",need)+"\n<size=12>"+(__1?line:"<color=#E68280>"+line+"</color>")+"</size>";
+   return false;
+  }
+ }
+ [HarmonyPatch(typeof(ComplexFabricatorSideScreen),"RefreshIngredientAvailabilityVis")]
+ static class MugAvailability {
+  static readonly System.Reflection.MethodInfo refresh=AccessTools.Method(typeof(SelectedRecipeQueueScreen),"RefreshIngredientDescriptors");
+  static void Postfix(ComplexFabricator ___targetFab,SelectedRecipeQueueScreen ___recipeScreen){
+   var machine=___targetFab as PrintQueue;
+   if(machine==null||!Registry.UsesAnalysis||___recipeScreen==null||
+      !___recipeScreen.gameObject.activeInHierarchy||Time.unscaledTime<machine.nextMugCheck)return;
+   machine.nextMugCheck=Time.unscaledTime+.25f;
+   float current=MugDescription.Available(machine);
+   if(machine.visibleMugs==current)return;
+   machine.visibleMugs=current;
+   if(refresh!=null)refresh.Invoke(___recipeScreen,null);
+  }
+ }
  [KSerialization.SerializationConfig(KSerialization.MemberSerialization.OptIn)]
  public sealed class PrintQueue:ComplexFabricator,ISim200ms {
+  internal float visibleMugs=-1f,nextMugCheck;
   static readonly System.Reflection.MethodInfo updateChore=AccessTools.Method(typeof(ComplexFabricator),"UpdateChore");
   internal Printer Driver {get{return workable as Printer;}}
   protected override void OnPrefabInit(){
    base.OnPrefabInit();
-   choreType=Db.Get().ChoreTypes.AnalyzeArtifact;
+   var chores=Db.Get().ChoreTypes;
+   choreType=Registry.UsesAnalysis?chores.AnalyzeArtifact:chores.Art;
   }
   protected override void OnSpawn(){
    // Grid origin = column 2. Storage aims relative to the collider centre.
@@ -116,9 +180,11 @@ namespace Solemn {
     if(source!=null)artifact.SetArtifactTier(source.GetArtifactTier());
    }
    if(artifact.GetArtifactTier()==null||item.GetComponent<DecorProvider>()==null){
-    Debug.LogWarning("[Solemn93] Missing artifact tier or decor provider: "+id);
+    Debug.LogWarning("[Solemn118] Missing artifact tier or decor provider: "+id);
     return;
    }
+   // Vanilla artifacts already spawn with their final decor and no crust.
+   if(!Registry.UsesAnalysis)return;
    if(!artifact.isSpawned&&charmFlag!=null){
     // The native OnSpawn applies decor and animation once, in the right order.
     charmFlag.SetValue(artifact,false);
@@ -127,9 +193,46 @@ namespace Solemn {
    artifact.RemoveCharm();
   }
   public override float GetTotalSpeedModifier(){return 1f;}
+  static readonly System.Reflection.MethodInfo cancelWorking=AccessTools.Method(typeof(ComplexFabricator),"CancelWorkingOrder");
+  static bool ProtectedMug(GameObject item){
+   if(item==null)return false;
+   var id=item.GetComponent<KPrefabID>();
+   if(id==null||id.PrefabTag.Name!=Registry.Mug)return false;
+   if(id.HasTag(GameTags.CharmedArtifact))return true;
+   // On loading a save SpaceArtifact.OnSpawn restores the tag from loadCharmed.
+   var a=item.GetComponent<SpaceArtifact>();
+   return a!=null&&!a.isSpawned&&(charmFlag==null||(bool)charmFlag.GetValue(a));
+  }
+  internal bool SafeBatch(Storage store){
+   if(!Registry.UsesAnalysis)return true;
+   foreach(var item in store.GetItems())if(ProtectedMug(item))return false;
+   return true;
+  }
+  static bool ReturnProtected(Storage store){
+   bool changed=false;
+   var items=store.GetItems();
+   for(int i=items.Count-1;i>=0;i--){
+    var item=items[i];
+    if(!ProtectedMug(item))continue;
+    store.Drop(item);
+    changed=true;
+   }
+   return changed;
+  }
+  void CheckDeliveries(){
+   if(!Registry.UsesAnalysis)return;
+   // Existing saves and deliveries already in flight may predate the filter.
+   // Cancel only the staged batch. The requested quantity stays in the queue.
+   bool returned=ReturnProtected(buildStorage);
+   if(returned&&CurrentWorkingOrder!=null&&buildStorage.GetAmountAvailable(new Tag(Registry.Mug))<2f){
+    cancelWorking.Invoke(this,null);
+    if(Driver!=null)Driver.ReturnBatch();
+   }
+   if(ReturnProtected(inStorage)||returned)SetQueueDirty();
+  }
   // Native queue owns pickup, storage, cancellation and material counts.
   protected override bool HasIngredients(ComplexRecipe recipe,Storage store){
-   return Recipes.Allowed(recipe)&&base.HasIngredients(recipe,store);
+   return Recipes.Allowed(recipe)&&base.HasIngredients(recipe,store)&&SafeBatch(store);
   }
   internal bool CanDispatch(){
    return Driver!=null&&CurrentWorkingOrder!=null&&Recipes.Allowed(CurrentWorkingOrder)&&Driver.CanDispatch(CurrentWorkingOrder);
@@ -138,7 +241,8 @@ namespace Solemn {
   bool restored;
   void RemoveLockedOrders(){
    // Wait until the colony discovery records are available after deserialization.
-   if(restored||ArtifactSelector.Instance==null||DiscoveredResources.Instance==null)return;
+   if(restored||DiscoveredResources.Instance==null)return;
+   if(Registry.UsesAnalysis&&ArtifactSelector.Instance==null)return;
    var list=GetRecipes();
    if(list==null||list.Length==0)return;
    restored=true;
@@ -147,11 +251,15 @@ namespace Solemn {
    }
   }
   void ISim200ms.Sim200ms(float dt){
+   CheckDeliveries();
    RemoveLockedOrders();
    if(Driver!=null&&Driver.Automatic){operational.SetActive(operational.IsOperational&&operational.GetFlag(EnergyConsumer.PoweredFlag));return;}
    base.Sim200ms(dt);
   }
-  internal void Commit(){base.CompleteWorkingOrder();}
+  public override void CompleteWorkingOrder(){
+   if(SafeBatch(buildStorage))base.CompleteWorkingOrder();
+  }
+  internal void Commit(){CompleteWorkingOrder();}
   protected override List<GameObject> SpawnOrderProduct(ComplexRecipe r){
    var result=base.SpawnOrderProduct(r);
    if(result!=null)foreach(var item in result){

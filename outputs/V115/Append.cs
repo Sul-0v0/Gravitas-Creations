@@ -30,9 +30,9 @@ namespace Solemn {
     var result=Join(__result,Entry.Data);
     if(ReferenceEquals(result,__result))return;
     __result=result;
-    Debug.Log("[Solemn115] appended "+result.Length);
+    Debug.Log("[Solemn118] appended "+result.Length);
    }catch(Exception ex){
-    Debug.LogWarning("[Solemn115] Leaving unsupported fabricator animation intact: "+ex.Message);
+    Debug.LogWarning("[Solemn118] Leaving unsupported fabricator animation intact: "+ex.Message);
    }
   }
 

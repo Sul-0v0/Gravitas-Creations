@@ -15,7 +15,7 @@ namespace Solemn {
     BitConverter.GetBytes(Printer.PoseCount/Printer.WorkSeconds).CopyTo(Data,rateOffset);
     PrinterOptions.Register(this);
     Registry.StringsForPrinter();base.OnLoad(h);
-    Debug.Log("[Solemn115] armed");
+    Debug.Log("[Solemn118] armed");
    }
    public static byte[] Data;
  }

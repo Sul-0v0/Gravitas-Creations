@@ -48,15 +48,22 @@ namespace Solemn {
   int idleIndex;
   static readonly string[] faces={"idle","happy","idle","curious","idle","wink","idle","sleepy"};
   internal static bool Eligible(string id){
-   if(string.IsNullOrEmpty(id)||id==Registry.Mug||Assets.TryGetPrefab(new Tag(id))==null)return false;
+   if(string.IsNullOrEmpty(id)||id==Registry.Mug)return false;
+   var tag=new Tag(id);
+   if(Assets.TryGetPrefab(tag)==null)return false;
    if(id.StartsWith("keepsake_",StringComparison.Ordinal))
-    return !PrinterOptions.Current.RequireKeepsake||(DiscoveredResources.Instance!=null&&DiscoveredResources.Instance.IsDiscovered(new Tag(id)));
-   return id.StartsWith("artifact_",StringComparison.Ordinal)&&(!PrinterOptions.Current.RequireArtifact||
-    (ArtifactSelector.Instance!=null&&ArtifactSelector.Instance.GetAnalyzedArtifactIDs().Contains(id)));
+    return !PrinterOptions.Current.RequireKeepsake||Discovered(tag);
+   if(!id.StartsWith("artifact_",StringComparison.Ordinal))return false;
+   if(!PrinterOptions.Current.RequireArtifact)return true;
+   if(!Registry.UsesAnalysis)return Discovered(tag);
+   return ArtifactSelector.Instance!=null&&ArtifactSelector.Instance.GetAnalyzedArtifactIDs().Contains(id);
+  }
+  static bool Discovered(Tag tag){
+   return DiscoveredResources.Instance!=null&&DiscoveredResources.Instance.IsDiscovered(tag);
   }
   protected override void OnPrefabInit(){
    base.OnPrefabInit();
-   requiredSkillPerk=Db.Get().SkillPerks.CanStudyArtifact.Id;
+   requiredSkillPerk=Registry.OperatorPerk;
    workerStatusItem=Db.Get().DuplicantStatusItems.Processing;
    overrideAnims=new[]{Assets.GetAnim("anim_interacts_fabricator_generic_kanim")};
    workAnims=new[]{Clip};workAnimPlayMode=KAnim.PlayMode.Paused;
@@ -100,7 +107,8 @@ namespace Solemn {
   internal bool CanDispatch(ComplexRecipe r){
    return spawned&&(phase==Phase.Ready||phase==Phase.Operating)&&product==Recipes.Output(r)&&Full;
   }
-  bool Full {get{return bin!=null&&bin.GetAmountAvailable(Cup)>=2f;}}
+  bool Full {get{return bin!=null&&bin.GetAmountAvailable(Cup)>=2f&&queue.SafeBatch(bin);}}
+  internal void ReturnBatch(){audioTrack.Stop();ClearOrder();}
   void Active(bool on){
    if(power!=null&&running!=on){power.SetActive(on);running=on;}
   }

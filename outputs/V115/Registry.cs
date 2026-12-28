@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using HarmonyLib;
@@ -8,40 +7,43 @@ namespace Solemn {
   internal const string ID="SolemnUnofficialFabricator";
   internal const string Name="非正式制造机";
   internal const string Mug="artifact_officemug";
-  internal static bool Enabled {
+  // Switching between the base game and Spaced Out! restarts ONI. Other
+  // content packs are selected per save and handled by the native recipes.
+  internal static readonly bool UsesAnalysis=DlcManager.IsExpansion1Active();
+  internal static string OperatorPerk {
    get {
-    if(!DlcManager.IsExpansion1Active())return false;
-    foreach(string id in DlcManager.RELEASED_VERSIONS){
-     if(String.IsNullOrEmpty(id)||id==DlcManager.COSMETIC1_ID||id==DlcManager.COSMETIC2_ID)continue;
-     if(!DlcManager.IsContentOwned(id))return false;
-    }
-    return true;
+    var perks=Db.Get().SkillPerks;
+    return (UsesAnalysis?perks.CanStudyArtifact:perks.CanArtOkay).Id;
    }
   }
   internal static void StringsForPrinter(){
    string root="STRINGS.BUILDINGS.PREFABS."+ID.ToUpperInvariant();
    Strings.Add(root+".NAME",Name);
    Strings.Add(root+".DESC","经鉴定，该设备制造的所有古董均生产于今天。");
-   Strings.Add(root+".EFFECT","重新学习庄严科技的产物，将两个毫无历史价值的马克杯加工成具有历史价值的工艺品。");
+   Strings.Add(root+".EFFECT",(UsesAnalysis?"请先在工艺品分析站分别分析两只办公马克杯。制造机只使用已去壳的杯子。":"将两只办公马克杯加工成一件工艺品或纪念品。")+"需要学会「美学设计」的复制人操作。");
   }
   [HarmonyPatch(typeof(LegacyModMain),"LoadBuildings")]
   static class Plan {
+   static string Station {get{return UsesAnalysis?"ArtifactAnalysisStation":"CosmicResearchCenter";}}
    static void Prefix(){
     StringsForPrinter();
-    if(!Enabled){Debug.Log("[Solemn93] Missing DLC, skipping printer");return;}
     string group;
     var sorting=TUNING.BUILDINGS.PLANSUBCATEGORYSORTING;
-    if(!sorting.TryGetValue("ArtifactAnalysisStation",out group))group="uncategorized";
+    if(!sorting.TryGetValue(Station,out group))group="uncategorized";
     sorting[ID]=group;
     PlaceByStation(group);
    }
    internal static void PlaceByStation(string group){
+    // Both hooks can run, even when another mod has removed the anchor.
     foreach(var tab in TUNING.BUILDINGS.PLANORDER){
-
      var entries=tab.buildingAndSubcategoryData;
-     if(entries==null||!entries.Exists(e=>e.Key=="ArtifactAnalysisStation"))continue;
-     entries.RemoveAll(x=>x.Key==ID);
-     int station=entries.FindIndex(e=>e.Key=="ArtifactAnalysisStation");
+     if(entries!=null)entries.RemoveAll(x=>x.Key==ID);
+    }
+    foreach(var tab in TUNING.BUILDINGS.PLANORDER){
+     var entries=tab.buildingAndSubcategoryData;
+     if(entries==null)continue;
+     int station=entries.FindIndex(e=>e.Key==Station);
+     if(station<0)continue;
      entries.Insert(station+1,new KeyValuePair<string,string>(ID,entries[station].Value));
      return;
     }
@@ -52,19 +54,16 @@ namespace Solemn {
   static class TechLink {
    [HarmonyPriority(Priority.Last)]
    static void Postfix(){
-    if(!Enabled)return;
     StringsForPrinter();
     string group;
     if(TUNING.BUILDINGS.PLANSUBCATEGORYSORTING.TryGetValue(ID,out group))Plan.PlaceByStation(group);
     Recipes.Register();
-    var tech=Db.Get().Techs.Get("DurableLifeSupport");
+    var tech=Db.Get().Techs.Get(UsesAnalysis?"DurableLifeSupport":"BasicRocketry");
     if(tech!=null&&!tech.unlockedItemIDs.Contains(ID))tech.unlockedItemIDs.Add(ID);
    }
   }
  }
  public class SolemnPrinterConfig:IBuildingConfig {
-  public override string[] GetRequiredDlcIds(){return DlcManager.EXPANSION1;}
-  public override string[] GetForbiddenDlcIds(){return Registry.Enabled?null:DlcManager.EXPANSION1;}
   public override BuildingDef CreateBuildingDef(){
    var def=BuildingTemplates.CreateBuildingDef(Registry.ID,4,3,"solemnprinter_kanim",100,120f,
     new float[]{1200f},TUNING.MATERIALS.REFINED_METALS,2400f,BuildLocationRule.OnFloor,
@@ -77,7 +76,7 @@ namespace Solemn {
    def.ViewMode=OverlayModes.Power.ID;
    def.AudioCategory="HollowMetal";
    def.AudioSize="large";
-   def.RequiredSkillPerkID=Db.Get().SkillPerks.CanStudyArtifact.Id;
+   def.RequiredSkillPerkID=Registry.OperatorPerk;
    return def;
   }
   public override void ConfigureBuildingTemplate(GameObject go,Tag tag){
