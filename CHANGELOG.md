@@ -1,6 +1,6 @@
 # 《庄严造物》更新日志
 
-## [V118](https://github.com/Sul-0v0/Gravitas-Creations/releases/tag/v0.118.0)
+## [v1.2](https://github.com/Sul-0v0/Gravitas-Creations/releases/tag/v1.2)
 
 ### 一、支持纯本体
 

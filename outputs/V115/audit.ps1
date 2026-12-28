@@ -28,6 +28,6 @@ foreach($key in $names){
  if($h -ne $ref.resources[$key] -or $h -ne $ref.files[$file]){throw "Bad resource: $key"}
 }
 $cfg=Get-Content -Raw -LiteralPath "$PSScriptRoot/Mod/mod_info.yaml"
-if($cfg -notmatch '(?m)^version: 0\.118\.0\s*$'){throw 'Incorrect release version'}
+if($cfg -notmatch '(?m)^version: 1\.2\.0\s*$'){throw 'Incorrect release version'}
 if($cfg -match 'requiredDlcIds|forbiddenDlcIds|supportedContent'){throw 'Unexpected DLC restrictions'}
 "V118 inputs PASS. All 71 embedded resources (58 sounds, 13 animations) match V115."
