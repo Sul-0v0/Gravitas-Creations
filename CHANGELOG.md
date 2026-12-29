@@ -1,5 +1,11 @@
 # 《庄严造物》更新日志
 
+## [v1.2.1 · 模组列表封面](https://github.com/Sul-0v0/Gravitas-Creations/releases/tag/v1.2.1)
+
+同时启用《庄严造物》和「模组封面预览 / Mod List Previews」并重启后，模组列表会显示 41 件藏品的合影。创意工坊保留原来的动图。正常游玩无需额外安装预览模组。
+
+只订阅、尚未启用《庄严造物》时，预览模组 1.5.1 仍可能显示灰块。[对应修复](https://github.com/canisminor1990/oni-mods/pull/7)已交给预览模组作者审核。
+
 ## [v1.2](https://github.com/Sul-0v0/Gravitas-Creations/releases/tag/v1.2)
 
 ### 一、支持纯本体

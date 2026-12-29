@@ -2,11 +2,11 @@
 
 > 经鉴定，该设备制造的所有古董均生产于今天。
 
-[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3864638903) · [版本下载](https://github.com/Sul-0v0/Gravitas-Creations/releases) · [更新日志](CHANGELOG.md) · [SHA-256 校验](docs/SHA256SUMS.txt)
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3864638903) · [下载 v1.2.1 安装包](https://github.com/Sul-0v0/Gravitas-Creations/releases/download/v1.2.1/SolemnCreations-v1.2.1.zip) · [所有版本](https://github.com/Sul-0v0/Gravitas-Creations/releases) · [更新日志](CHANGELOG.md) · [SHA-256 校验](docs/SHA256SUMS.txt)
 
 《缺氧》建筑模组。把两只办公马克杯交给**非正式制造机**，换一件指定藏品。原件留在展台上。
 
-从 [v1.2](https://github.com/Sul-0v0/Gravitas-Creations/releases/download/v1.2/SolemnCreations-v1.2.zip) 起，纯本体玩家无需购买任何 DLC 即可使用制造机。启用《眼冒金星！》时，作为原料的两只办公马克杯都要先分析去壳。
+从 v1.2 起，纯本体玩家无需购买任何 DLC 即可使用制造机。启用《眼冒金星！》时，作为原料的两只办公马克杯都要先分析去壳。
 
 | 游戏模式 | 解锁研究 | 在「操作」分类中找 | 工艺品默认开放条件 |
 | --- | --- | --- | --- |
@@ -21,9 +21,13 @@
 
 ## 开第一单
 
-1. 订阅工坊或将 SolemnCreations-v1.2.zip 解压到文档下的 Klei/OxygenNotIncluded/mods/Local。检查 SolemnCreations/mod.yaml 所在层级，只启用一个来源。切换本体与扩展后，在对应模式的模组列表中确认已经勾选「庄严造物」。
+1. 订阅工坊或将 `SolemnCreations-v1.2.1.zip` 解压到文档下的 `Klei/OxygenNotIncluded/mods/Local`。检查 `SolemnCreations/mod.yaml` 所在层级，只启用一个来源。切换本体与扩展后，在对应模式的模组列表中确认已经勾选「庄严造物」。
 2. 按上表完成研究。准备 4 × 3 格空间、1,200 千克精炼金属和 1,600 W 供电。
 3. 排入配方，安排学会「美学设计」的复制人操作。本体请允许该复制人承担艺术工作。可在模组选项调整藏品解锁条件和音量，修改后重启游戏。关闭收藏限制仍只显示当前存档支持的物品。
+
+## 可选的列表封面
+
+v1.2.1 随包附带 41 件藏品的静态合影，工坊主图保留原有动图。同时启用《庄严造物》和 [Mod List Previews](https://steamcommunity.com/sharedfiles/filedetails/?id=3794018361) 并重启游戏，即可在模组列表中看到合影。只订阅工坊版、未启用《庄严造物》时，预览插件 1.5.1 仍可能显示灰块。详见[兼容修复](https://github.com/canisminor1990/oni-mods/pull/7)。
 
 ## 沙盒试机
 
@@ -33,7 +37,7 @@ v1.2 使用的模组程序已在构建 766861 的独立沙盒中实测。七项 
 
 ## 继续开发
 
-v1.2 对应内部构建 V118，游戏内版本号为 1.2.0。静态 ID 保持 SolemnCreations，最低构建 763796，Mod API 2。沿用原有的建筑 ID、配方 ID 和存档字段。开发目录继续使用 `outputs/V115` 路径，重建输出在新目录的 `outputs/V118`。详见[模式与配方测试](outputs/V115/tests/gate-tests/README.md)。
+v1.2.1 在内部构建 V118 基础上增加了[预览兼容逻辑](outputs/V115/PreviewCompatibility.cs)和[静态封面](outputs/V115/Mod/preview.png)。静态 ID 保持 SolemnCreations，最低构建 763796，Mod API 2。沿用原有的建筑 ID、配方 ID 和存档字段。开发目录继续使用 `outputs/V115` 路径，重建输出在新目录的 `outputs/V118`。详见[模式与配方测试](outputs/V115/tests/gate-tests/README.md)。
 
 | 工作 | 从这里开始 |
 | --- | --- |

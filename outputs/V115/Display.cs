@@ -17,6 +17,10 @@ namespace Solemn {
     Registry.StringsForPrinter();base.OnLoad(h);
     Debug.Log("[Solemn118] armed");
    }
+   public override void OnAllModsLoaded(Harmony h, IReadOnlyList<KMod.Mod> mods) {
+    base.OnAllModsLoaded(h,mods);
+    PreviewCompatibility.Install(h,mods);
+   }
    public static byte[] Data;
  }
  partial class Machine : IDisposable {

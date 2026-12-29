@@ -111,5 +111,5 @@ try {
   }
  }
  & "$w\package.ps1"
- "完成。新编译的包位于 $w\SolemnCreations-v1.2.zip。"
+ "完成。新编译的包位于 $w\SolemnCreations-v1.2.1.zip。"
 }finally{Pop-Location}
