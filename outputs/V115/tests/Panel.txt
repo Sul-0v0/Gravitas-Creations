@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Solemn;
 namespace HarmonyLib {
  public class HarmonyPatch:Attribute{public HarmonyPatch(Type t,string name){}}
 }
@@ -49,6 +50,10 @@ static class Recipes{
 namespace Solemn{
  class TestPanel{
   static void Main(){
+   Run(true);Run(false);
+  }
+  static void Run(bool chinese){
+   ModText.Select("en",chinese);
    var p=new SelectedRecipeQueueScreen();var q=new PrintQueue();
    var msg=p.UndiscoveredMaterialsContainer;
    q.recipes=new[]{
@@ -61,7 +66,9 @@ namespace Solemn{
     bool open=id=="open"||id=="missing"||id=="ARTIFACT_X";
     foreach(var c in new[]{p.QueueCount,p.DecrementButton,p.IncrementButton,p.InfiniteButton})
      if(c.gameObject.activeSelf!=open)throw new Exception("button leak");
-    if(msg.activeSelf==open||(!open&&msg.label.text!=(id=="artifact_x"?"工艺品未发现":"纪念品未发现")))throw new Exception("label");
+    string expected=chinese?(id=="artifact_x"?"工艺品未发现":"纪念品未发现"):
+     (id=="artifact_x"?"Artifact not discovered":"Keepsake not discovered");
+    if(msg.activeSelf==open||(!open&&msg.label.text!=expected))throw new Exception("label");
    }
    var other=new ComplexFabricator{recipes=q.recipes};
    DiscoveryNotice.Prefix(p);DiscoveryNotice.Postfix(p,other,"artifact_x");

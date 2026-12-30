@@ -8,6 +8,7 @@ namespace TEST_NAMESPACE {
  // REGISTRY
  // RECIPES
  // CATALOG
+ // MODTEXT
  // SANDBOX
  // EXCLUSIONS
  static class Printer {
@@ -19,7 +20,10 @@ namespace TEST_NAMESPACE {
  class HarmonyPriority:Attribute { public HarmonyPriority(int priority){} }
  class Priority { public const int Last=0; }
  class LegacyModMain {}
- class Strings {public static void Add(string id,string value){}}
+ class Strings {
+  public static Dictionary<string,string> entries=new();
+  public static void Add(string id,string value){entries[id]=value;}
+ }
  class Debug {public static void Log(string text){}}
  class DlcManager { public static bool IsExpansion1Active(){return EXPANSION_ENABLED;} }
  class Db {
@@ -127,7 +131,7 @@ namespace TEST_NAMESPACE {
   public int sortOrder;
   public RecipeNameDisplay nameDisplay;
   public bool RequiresAllIngredientsDiscovered;
-  public string description;
+  public string description,customName;
   public float time;
   public ComplexRecipe(string key,RecipeElement[] src,RecipeElement[] dst,string[] needs,string[] excludes){
    required=needs;forbidden=excludes;results=dst;ComplexRecipeManager.recipes.Add(key,this);
@@ -203,7 +207,7 @@ namespace TEST_NAMESPACE {
    for(int i=0;i<2;i++)patch.Invoke(null,new object[]{screen});
    Check(menu.filters.Length==2&&menu.filters[0]==original&&menu.options[0]==other,"original sandbox choices");
    var filter=menu.filters[1];
-   Check(filter.Name=="工艺品/纪念品"&&filter.Icon==Registry.Mug&&!filter.Matches(other),"sandbox category");
+   Check(filter.Name==(ModText.Chinese?"工艺品/纪念品":"Artifacts & Keepsakes")&&filter.Icon==Registry.Mug&&!filter.Matches(other),"sandbox category");
    var shown=menu.options.Where(filter.Matches).Cast<KPrefabID>().Select(p=>p.PrefabTag.Name).ToArray();
    var expected=Assets.prefabs.Where(e=>(!packs.ContainsKey(e.Key)||Game.active.Contains(packs[e.Key]))&&
     e.Value.tags.Count==0&&e.Value.forbidden==null).Select(e=>e.Key).ToHashSet();
@@ -214,14 +218,33 @@ namespace TEST_NAMESPACE {
    var hidden=BindingFlags.NonPublic;
    typeof(Registry).GetNestedType(type,hidden).GetMethod(method,hidden|BindingFlags.Static).Invoke(null,null);
   }
-  public static string Run(){
+  public static string Run(string game,bool? preference,bool chinese){
+   ModText.Select(game,preference);
+   Check(ModText.Chinese==chinese,"language selection "+game);
+   bool native=game==(chinese?"zh_klei":"en");
+   Check(ModText.NativeNames==native,"native item names "+game);
+   Check(ModText.Title==(chinese?"庄严造物":"Gravitas Creations"),"mod title");
+   Check(ModText.MugCount(0)==(chinese?"0单位":"0 units")&&ModText.MugCount(1)==(chinese?"1单位":"1 unit")&&
+    ModText.MugCount(2)==(chinese?"2单位":"2 units"),"mug units");
+   Check(ModText.Mug(expansion)==(chinese?(expansion?"去壳办公马克杯":"办公马克杯"):
+    (expansion?"Analyzed Office Mug":"Office Mug")),"mug");
+   ComplexRecipeManager.recipes.Clear();
+   Assets.prefabs.Clear();
+   Game.Instance=null;
    string anchor=expansion?"ArtifactAnalysisStation":"CosmicResearchCenter";
    var menu=TUNING.BUILDINGS.PLANORDER[0].buildingAndSubcategoryData;
+   menu.Clear();
    TUNING.BUILDINGS.PLANSUBCATEGORYSORTING[anchor]="science";
    ModUtil.AddBuildingToPlanScreen("Equipment",anchor,"science");
    Check(Registry.OperatorPerk==(expansion?"analysis":"art2"),"perk");
    Check(Registry.ID=="SolemnUnofficialFabricator"&&Registry.Mug=="artifact_officemug","save IDs");
    Hook("Plan","Prefix");Hook("TechLink","Postfix");
+   string key="STRINGS.BUILDINGS.PREFABS."+Registry.ID.ToUpperInvariant()+".";
+   Check(Strings.entries[key+"NAME"]==(chinese?"非正式制造机":"Unofficial Fabricator"),"building name");
+   Check(Strings.entries[key+"DESC"].Contains(chinese?"古董":"antique"),"building flavor");
+   string effect=Strings.entries[key+"EFFECT"];
+   Check(effect.Contains(chinese?"美学设计":"Aesthetic Design")&&
+    effect.Contains(chinese?"工艺品分析站":"Artifact Analysis Station")==expansion,"building effect");
    Check(ComplexRecipeManager.recipes.Count==0,"missing ingredient");
    Check(menu.Count==2&&menu[1].Key==Registry.ID&&menu[1].Value=="science","menu position");
    menu.Clear();
@@ -265,6 +288,13 @@ namespace TEST_NAMESPACE {
     Check(!Printer.Eligible(Registry.Mug)&&!Printer.Eligible("artifact_absent"),"invalid output");
     foreach(var pair in recipes){
      var r=pair.Value;
+     var row=Catalog.Items.Single(item=>item[0]==pair.Key);
+     string name=chinese?row[1]:row[5];
+     Check(!string.IsNullOrWhiteSpace(name)&&r.description.Contains(name)&&
+      r.description.Contains(chinese?"办公马克杯":"Office Mugs")&&
+      r.description.Contains(chinese?"已去壳":"analyzed")==expansion&&
+      r.description.Any(c=>c>='\u4e00'&&c<='\u9fff')==chinese,"recipe language "+pair.Key);
+     Check(r.customName==(native?null:name),"recipe name "+pair.Key);
      bool allowed=!packs.ContainsKey(pair.Key)||Game.active.Contains(packs[pair.Key]);
      Check(Recipes.Ours(r)&&Recipes.Allowed(r)==allowed&&r.time==23.25f,"save filter "+pair.Key);
     }
@@ -276,7 +306,7 @@ namespace TEST_NAMESPACE {
    Assets.prefabs["artifact_sink"].tags.Add(GameTags.HideFromSpawnTool);
    Assets.prefabs["artifact_blender"].tags.Add(GameTags.DeprecatedContent);
    CheckSandbox();
-   return (expansion?"Spaced Out!":"Base game")+" PASS: "+cases+" pack states, "+(expansion?"38–41":"33–36")+" outputs, menu, tech, perk, discovery, options, sandbox, snow globe, fresh/clean/mixed mugs and saved deliveries";
+   return (expansion?"Spaced Out!":"Base game")+" "+game+" -> "+ModText.Title+" PASS: "+cases+" pack states, "+(expansion?"38–41":"33–36")+" outputs, menu, tech, perk, discovery, options, sandbox, snow globe, fresh/clean/mixed mugs and saved deliveries";
   }
  }
 }

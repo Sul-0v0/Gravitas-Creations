@@ -6,7 +6,7 @@ $ref=Get-Content -LiteralPath "$base/tests/v115-integrity.json" -Raw | ConvertFr
 if($ref.release -ne 'V115' -or $ref.files.Count -lt 100 -or $ref.resources.Count -ne 71){throw 'Unexpected V115 reference data'}
 $changes=Get-Content -LiteralPath "$base/tests/v118-changes.json" -Raw | ConvertFrom-Json -AsHashtable
 foreach($key in $changes.Keys){
- if($key -cnotin 'SandboxCollection.cs','PreviewCompatibility.cs','Mod/preview.png' -and (!$ref.files.ContainsKey($key) -or $key -notmatch '^(?:[^/]+\.cs|Mod/mod_info\.yaml)$')){throw "Invalid V118 change: $key"}
+ if($key -cnotin 'SandboxCollection.cs','PreviewCompatibility.cs','ModText.cs','Mod/preview.png' -and (!$ref.files.ContainsKey($key) -or $key -notmatch '^(?:[^/]+\.cs|Mod/mod(_info)?\.yaml)$')){throw "Invalid V118 change: $key"}
  $ref.files[$key]=$changes[$key]
 }
 foreach($kv in $ref.files.GetEnumerator()){
@@ -28,6 +28,6 @@ foreach($key in $names){
  if($h -ne $ref.resources[$key] -or $h -ne $ref.files[$file]){throw "Bad resource: $key"}
 }
 $cfg=Get-Content -Raw -LiteralPath "$PSScriptRoot/Mod/mod_info.yaml"
-if($cfg -notmatch '(?m)^version: 1\.2\.1\s*$'){throw 'Incorrect release version'}
+if($cfg -notmatch '(?m)^version: 1\.2\.2\s*$'){throw 'Incorrect release version'}
 if($cfg -match 'requiredDlcIds|forbiddenDlcIds|supportedContent'){throw 'Unexpected DLC restrictions'}
 "V118 inputs PASS. All 71 embedded resources (58 sounds, 13 animations) match V115."

@@ -5,7 +5,6 @@ using HarmonyLib;
 namespace Solemn {
  static class Registry {
   internal const string ID="SolemnUnofficialFabricator";
-  internal const string Name="非正式制造机";
   internal const string Mug="artifact_officemug";
   // Switching between the base game and Spaced Out! restarts ONI. Other
   // content packs are selected per save and handled by the native recipes.
@@ -18,9 +17,9 @@ namespace Solemn {
   }
   internal static void StringsForPrinter(){
    string root="STRINGS.BUILDINGS.PREFABS."+ID.ToUpperInvariant();
-   Strings.Add(root+".NAME",Name);
-   Strings.Add(root+".DESC","经鉴定，该设备制造的所有古董均生产于今天。");
-   Strings.Add(root+".EFFECT",(UsesAnalysis?"请先在工艺品分析站分别分析两只办公马克杯。制造机只使用已去壳的杯子。":"将两只办公马克杯加工成一件工艺品或纪念品。")+"需要学会「美学设计」的复制人操作。");
+   Strings.Add(root+".NAME",ModText.Building);
+   Strings.Add(root+".DESC",ModText.Description);
+   Strings.Add(root+".EFFECT",ModText.Effect(UsesAnalysis));
   }
   [HarmonyPatch(typeof(LegacyModMain),"LoadBuildings")]
   static class Plan {

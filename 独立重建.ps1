@@ -91,7 +91,7 @@ try {
  & "$w\audit.ps1" -Baseline $source
  # 条件测试取自本次重建的源码。只打印摘要，逐项记录位于本次重建的 tests 目录。
  $gate = & "$w\tests\gate-tests\Test-DlcGate.ps1" -Source "$w\Registry.cs" -SaveReport
- ($gate -join [Environment]::NewLine) -split '\r?\n' | Select-Object -First 4
+ $gate
  if($Full){
   & "$w\tests\compat\check.ps1" -GameData $GameData -Baseline $w -ReferenceDll $releaseDll
   & "$w\verify.ps1" -Baseline "$refDir/outputs/V115/tests/reference"
@@ -111,5 +111,5 @@ try {
   }
  }
  & "$w\package.ps1"
- "完成。新编译的包位于 $w\SolemnCreations-v1.2.1.zip。"
+ "完成。新编译的包位于 $w\SolemnCreations-v1.2.2.zip。"
 }finally{Pop-Location}

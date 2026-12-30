@@ -81,7 +81,7 @@ try {
   }
  }
  $values=@(Read-MethodIL $plugin 'Solemn.Catalog' '.cctor' | Where-Object {$_.OpCode.Name -eq 'ldstr'} | ForEach-Object Operand)
- $ids=@(for($i=0;$i -lt $values.Count;$i+=5){$values[$i]})
+ $ids=@(for($i=0;$i -lt $values.Count;$i+=6){$values[$i]})
  if($ids.Count -ne 42 -or (Compare-Object $ids @($items.Keys) -CaseSensitive)){throw 'ONI and mod catalogs differ'}
  if($items['artifact_officemug'] -ne 'base'){throw 'Office Mug is unavailable'}
  $outputs=$ids | Where-Object {$_ -ne 'artifact_officemug'}

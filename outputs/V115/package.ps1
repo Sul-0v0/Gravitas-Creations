@@ -1,7 +1,7 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $root=(Resolve-Path Mod).Path
-$dest=Join-Path $PSScriptRoot 'SolemnCreations-v1.2.1.zip'
+$dest=Join-Path $PSScriptRoot 'SolemnCreations-v1.2.2.zip'
 $stream=[IO.File]::Open($dest,[IO.FileMode]::Create)
 $zip=[IO.Compression.ZipArchive]::new($stream,'Create')
 try{

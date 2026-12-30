@@ -5,12 +5,12 @@ using Filter=SandboxToolParameterMenu.SelectorValue.SearchFilter;
 namespace Solemn {
  [HarmonyPatch(typeof(SandboxToolParameterMenu),"ConfigureEntitySelector")]
  static class SandboxCollection {
-  const string Label="工艺品/纪念品";
   [HarmonyPriority(Priority.Last)]
   static void Postfix(SandboxToolParameterMenu __instance){
    var menu=__instance.entitySelector;
    if(menu==null||menu.filters==null||menu.options==null)return;
-   foreach(var filter in menu.filters)if(filter!=null&&filter.Name==Label)return;
+   string label=ModText.Category;
+   foreach(var filter in menu.filters)if(filter!=null&&filter.Name==label)return;
    var mug=Assets.TryGetPrefab(new Tag(Registry.Mug));
    if(mug==null)return;
    // The vanilla selector builds its options before spawning the filter buttons.
@@ -33,7 +33,7 @@ namespace Solemn {
    }
    if(items.Count==0)return;
    var filters=new List<Filter>(menu.filters);
-   filters.Add(new Filter(Label,obj=>{
+   filters.Add(new Filter(label,obj=>{
     var item=obj as KPrefabID;
     return item!=null&&items.Contains(item.PrefabTag);
    },null,Def.GetUISprite(mug,"ui",false)));

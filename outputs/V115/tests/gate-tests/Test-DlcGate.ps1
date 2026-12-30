@@ -10,6 +10,7 @@ $registry=[IO.File]::ReadAllText("$root/Registry.cs")
 $printer=[IO.File]::ReadAllText("$root/Printer.cs")
 $recipes=[IO.File]::ReadAllText("$root/Recipes.cs")
 $catalog=[IO.File]::ReadAllText("$root/Catalog.cs")
+$text=[IO.File]::ReadAllText("$root/ModText.cs")
 $sandbox=[IO.File]::ReadAllText("$root/SandboxCollection.cs")
 $info=[IO.File]::ReadAllText("$root/Mod/mod_info.yaml")
 if($info -match 'requiredDlcIds|forbiddenDlcIds|supportedContent' -or $registry -match 'Get(Required|Forbidden)DlcIds|IsContentOwned|RELEASED_VERSIONS'){
@@ -35,6 +36,8 @@ $classes=@(
 $fixture=$fixture.Replace('// REGISTRY',$classes[0]).Replace('// RECIPES',$classes[1]).Replace('// ELIGIBLE',$classes[2])
 $start=$catalog.IndexOf('static class Catalog')
 $fixture=$fixture.Replace('// CATALOG',$catalog.Substring($start,$catalog.LastIndexOf('}')-$start))
+$start=$text.IndexOf('static class ModText')
+$fixture=$fixture.Replace('// MODTEXT',$text.Substring($start,$text.LastIndexOf('}')-$start))
 $start=$sandbox.IndexOf('static class SandboxCollection')
 $fixture=$fixture.Replace('// SANDBOX',$sandbox.Substring($start,$sandbox.LastIndexOf('}')-$start))
 $fixture=$fixture.Replace('// EXCLUSIONS',(Get-Section $recipes 'static class MugExclusions' '// The detail tooltip'))
@@ -45,7 +48,11 @@ $result=@(
  foreach($mode in 'false','true'){
   $code=$fixture.Replace('TEST_NAMESPACE','Test_'+[Guid]::NewGuid().ToString('N')).Replace('EXPANSION_ENABLED',$mode)
   $harness=Add-Type -TypeDefinition $code -PassThru | Where-Object Name -ceq 'ContentFixture'
-  $harness::Run()
+  $harness::Run('zh_klei',$null,$true)
+  $harness::Run('en',$null,$false)
+  $harness::Run('zh_klei',$false,$false)
+  $harness::Run('en',$true,$true)
+  $harness::Run('ru_klei',$null,$false)
  }
 )
 if($SaveReport){$result | Set-Content -LiteralPath "$PSScriptRoot/V118.results.txt" -Encoding utf8}

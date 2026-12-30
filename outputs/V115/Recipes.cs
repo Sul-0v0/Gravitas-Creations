@@ -25,7 +25,9 @@ namespace Solemn {
     var recipe=new ComplexRecipe(key,src,dst,content.GetRequiredDlcIds(),content.GetForbiddenDlcIds());
     recipe.fabricators=new List<Tag>{owner};
     recipe.time=Printer.WorkSeconds;
-    recipe.description=(Registry.UsesAnalysis?"用两只已去壳的办公马克杯复刻":"用两只办公马克杯复刻")+row[1]+"。";
+    string item=ModText.Item(row);
+    recipe.description=ModText.Recipe(item,Registry.UsesAnalysis);
+    if(!ModText.NativeNames)recipe.customName=item;
     recipe.nameDisplay=ComplexRecipe.RecipeNameDisplay.Result;
     recipe.RequiresAllIngredientsDiscovered=true;
     recipe.sortOrder=n++;
@@ -41,7 +43,8 @@ namespace Solemn {
    return r!=null&&Game.Instance!=null&&Game.IsCorrectDlcActiveForCurrentSave(r)&&Printer.Eligible(Output(r));
   }
   internal static string LockMessage(string id){
-   return id.StartsWith("keepsake_",StringComparison.Ordinal)?"纪念品未发现":"工艺品未发现";
+   return id.StartsWith("keepsake_",StringComparison.Ordinal)?
+    ModText.Pick("纪念品未发现","Keepsake not discovered"):ModText.Pick("工艺品未发现","Artifact not discovered");
   }
  }
  // Keep the native undiscovered count. Mug discovery alone must never reveal the collection.
@@ -59,8 +62,15 @@ namespace Solemn {
  // Native undiscovered-recipe tooltips also request the UI names of hidden rows.
  [HarmonyPatch(typeof(ComplexRecipe),"GetUIName")]
  static class MaskLocked {
-  static void Postfix(ComplexRecipe __instance,ref string __result){
-   if(Recipes.Ours(__instance)&&!Recipes.Allowed(__instance))__result="？";
+  static void Postfix(ComplexRecipe __instance,bool __0,ref string __result){
+   if(!Recipes.Ours(__instance))return;
+   if(!Recipes.Allowed(__instance)){__result=ModText.Pick("？","?");return;}
+   // GetUIName normally uses the game's item name. Preserve the optional amount
+   // when this mod is set to a different language, without renaming the item.
+   if(!ModText.NativeNames&&!string.IsNullOrEmpty(__instance.customName)){
+    __result=__instance.customName;
+    if(__0)__result+=ModText.Pick(""," ")+__instance.results[0].amount;
+   }
   }
  }
  [HarmonyPatch(typeof(ComplexFabricator),"SetRecipeQueueCount")]
@@ -124,15 +134,15 @@ namespace Solemn {
   }
   static bool Prefix(ComplexFabricator ___target,ComplexRecipe.RecipeElement __0,ref bool __1,ref string __result){
    var machine=___target as PrintQueue;
-   if(machine==null||!Registry.UsesAnalysis||__0.material.Name!=Registry.Mug)return true;
-   float count=Available(machine);
+   if(machine==null||__0.material.Name!=Registry.Mug||(!Registry.UsesAnalysis&&ModText.NativeNames))return true;
+   float count=Registry.UsesAnalysis?Available(machine):machine.GetMyWorld().worldInventory.GetAmount(mug,true);
    machine.visibleMugs=count;
    __1=count>=__0.amount;
-   string need=GameUtil.GetFormattedByTag(__0.material,__0.amount,GameUtil.TimeSlice.None);
-   string have=GameUtil.GetFormattedByTag(__0.material,count,GameUtil.TimeSlice.None);
-   string line=GameUtil.SafeStringFormat(STRINGS.UI.UISIDESCREENS.FABRICATORSIDESCREEN.RECIPE_AVAILABLE,have);
-   __result=GameUtil.SafeStringFormat(STRINGS.UI.UISIDESCREENS.FABRICATORSIDESCREEN.RECIPE_REQUIREMENT,
-    "去壳办公马克杯",need)+"\n<size=12>"+(__1?line:"<color=#E68280>"+line+"</color>")+"</size>";
+   string need=ModText.NativeNames?GameUtil.GetFormattedByTag(mug,__0.amount,GameUtil.TimeSlice.None):ModText.MugCount(__0.amount);
+   string have=ModText.NativeNames?GameUtil.GetFormattedByTag(mug,count,GameUtil.TimeSlice.None):ModText.MugCount(count);
+   string line=ModText.Pick("可用：","Available: ")+have;
+   __result=ModText.Mug(Registry.UsesAnalysis)+ModText.Pick("：",": ")+need+
+    "\n<size=12>"+(__1?line:"<color=#E68280>"+line+"</color>")+"</size>";
    return false;
   }
  }

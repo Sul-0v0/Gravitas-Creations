@@ -2,11 +2,23 @@
 
 > 经鉴定，该设备制造的所有古董均生产于今天。
 
-[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3864638903) · [下载 v1.2.1 安装包](https://github.com/Sul-0v0/Gravitas-Creations/releases/download/v1.2.1/SolemnCreations-v1.2.1.zip) · [所有版本](https://github.com/Sul-0v0/Gravitas-Creations/releases) · [更新日志](CHANGELOG.md) · [SHA-256 校验](docs/SHA256SUMS.txt)
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3864638903) · [下载 / Download v1.2.2](https://github.com/Sul-0v0/Gravitas-Creations/releases/download/v1.2.2/SolemnCreations-v1.2.2.zip) · [所有版本](https://github.com/Sul-0v0/Gravitas-Creations/releases) · [更新日志](CHANGELOG.md) · [SHA-256 校验](docs/SHA256SUMS.txt)
 
 《缺氧》建筑模组。把两只办公马克杯交给**非正式制造机**，换一件指定藏品。原件留在展台上。
 
 从 v1.2 起，纯本体玩家无需购买任何 DLC 即可使用制造机。启用《眼冒金星！》时，作为原料的两只办公马克杯都要先分析去壳。
+
+## 语言 / Language
+
+v1.2.2 在模组选项第一行新增「语言 / Language」。默认「跟随游戏」，中文游戏显示简体中文，其他语言显示英文。也可以单独选「简体中文」或「English」。点击「好的」并重启游戏后生效，原有音量和收藏条件会保留。原版物品、通用按钮和其他模组仍跟随游戏语言。
+
+**English is available from v1.2.2.** Open **Mods → Gravitas Creations → Options**. The first setting is **语言 / Language**. Choose **Follow Game**, **简体中文** or **English**, click **OK** and restart the game. Follow Game uses English unless the game is in Chinese. This setting only affects Gravitas Creations.
+
+**Manual installation** — Close the game and extract `SolemnCreations-v1.2.2.zip` to `Documents/Klei/OxygenNotIncluded/mods/Local`. Check that `Local/SolemnCreations/mod.yaml` exists. Enable one copy of the mod and restart.
+
+The **Unofficial Fabricator** makes a copy of an artifact or keepsake using two Office Mugs. In the base game, research **Introductory Rocketry**. In **Spaced Out!**, research **Durable Life Support** and analyze each mug at an **Artifact Analysis Station** first. Look under **Operations** and assign a Duplicant with **Aesthetic Design**.
+
+## 研究与藏品
 
 | 游戏模式 | 解锁研究 | 在「操作」分类中找 | 工艺品默认开放条件 |
 | --- | --- | --- | --- |
@@ -21,7 +33,7 @@
 
 ## 开第一单
 
-1. 订阅工坊或将 `SolemnCreations-v1.2.1.zip` 解压到文档下的 `Klei/OxygenNotIncluded/mods/Local`。检查 `SolemnCreations/mod.yaml` 所在层级，只启用一个来源。切换本体与扩展后，在对应模式的模组列表中确认已经勾选「庄严造物」。
+1. 订阅工坊或将 `SolemnCreations-v1.2.2.zip` 解压到文档下的 `Klei/OxygenNotIncluded/mods/Local`。检查 `SolemnCreations/mod.yaml` 所在层级，只启用一个来源。切换本体与扩展后，在对应模式的模组列表中确认已经勾选「庄严造物」。
 2. 按上表完成研究。准备 4 × 3 格空间、1,200 千克精炼金属和 1,600 W 供电。
 3. 排入配方，安排学会「美学设计」的复制人操作。本体请允许该复制人承担艺术工作。可在模组选项调整藏品解锁条件和音量，修改后重启游戏。关闭收藏限制仍只显示当前存档支持的物品。
 
@@ -41,7 +53,7 @@ v1.2.1 在内部构建 V118 基础上增加了[预览兼容逻辑](outputs/V115/
 
 | 工作 | 从这里开始 |
 | --- | --- |
-| 配方、解锁与排单 | [候选池](outputs/V115/Catalog.cs) · [配方](outputs/V115/Recipes.cs) · [沙盒](outputs/V115/SandboxCollection.cs) · [设置](outputs/V115/PrinterOptions.cs) |
+| 配方、解锁与排单 | [候选池](outputs/V115/Catalog.cs) · [配方](outputs/V115/Recipes.cs) · [沙盒](outputs/V115/SandboxCollection.cs) · [设置](outputs/V115/PrinterOptions.cs) · [中英文文案](outputs/V115/ModText.cs) |
 | 机身与动作 | [绘图](work/art/body/art.cjs) · [运行状态](outputs/V115/Printer.cs) · [停机惯性](outputs/V115/ReelMotion.cs) · [落地回弹](outputs/V115/ProductReveal.cs) |
 | 音效 | [58 个游戏音效](outputs/V115/audio) · [播放调度](outputs/V115/PrinterSounds.cs) · [FMOD 接入](outputs/V115/PrinterAudio.cs) |
 

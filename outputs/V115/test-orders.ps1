@@ -32,7 +32,7 @@ $start=$source.IndexOf('  internal static string LockMessage')
 $end=$source.IndexOf(' // Keep the native undiscovered count')
 (Get-Content tests/Panel.txt -Raw).Replace('// LABEL',$source.Substring($start,$end-$start).TrimEnd().TrimEnd('}')) |Set-Content tests/Panel.cs
 (Get-Content DiscoveryNotice.cs -Raw).Replace('  static void Prefix','  public static void Prefix').Replace('  static void Postfix','  public static void Postfix')|Set-Content tests/Notice.cs
-& "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /out:tests\Panel.exe tests\Notice.cs tests\Panel.cs
+& "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /out:tests\Panel.exe tests\Notice.cs tests\Panel.cs ModText.cs
 if($LASTEXITCODE){throw "Panel compile"}
 ./tests/Panel.exe
 if($LASTEXITCODE){throw "Panel test failed"}
